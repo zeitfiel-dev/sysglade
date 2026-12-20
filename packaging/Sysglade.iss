@@ -1,9 +1,9 @@
 ; Sysglade — Inno Setup 6 Installer Script
-; Build manually via: iscc /DAppVersion=0.1.0 /DAppSourceExe=..\Sysglade.exe packaging\Sysglade.iss
+; Build manually via: iscc /DAppVersion=0.1.1 /DAppSourceExe=..\Sysglade.exe packaging\Sysglade.iss
 ; Or automatically via: .\packaging\build-release.ps1 -AutoDevCert
 
 #ifndef AppVersion
-  #define AppVersion "0.1.0"
+  #define AppVersion "0.1.1"
 #endif
 #ifndef AppSourceExe
   #define AppSourceExe "..\Sysglade.exe"

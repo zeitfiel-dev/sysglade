@@ -75,7 +75,7 @@ pub fn http_request(
         path_and_query.push_str(q);
     }
 
-    let agent_w = to_wide_null("Sysglade/0.1.0");
+    let agent_w = to_wide_null("Sysglade/0.1.1");
     let host_w = to_wide_null(host);
     let verb_w = to_wide_null(method);
     let path_w = to_wide_null(&path_and_query);

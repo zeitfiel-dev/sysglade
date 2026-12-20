@@ -12,13 +12,13 @@ fn main() {
         res.set("CompanyName", "Sysglade Project");
         res.set("OriginalFilename", "Sysglade.exe");
         res.set("InternalName", "Sysglade");
-        res.set("FileVersion", "0.1.0.0");
-        res.set("ProductVersion", "0.1.0.0");
+        res.set("FileVersion", "0.1.1.0");
+        res.set("ProductVersion", "0.1.1.0");
         res.set("Comments", "Standalone Windows system diagnostics and performance utility");
         res.set("LegalCopyright", "Copyright (c) 2026 Sysglade Project");
         res.set_manifest(
             r#"<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0" xmlns:asmv3="urn:schemas-microsoft-com:asm.v3">
-  <assemblyIdentity version="0.1.0.0" processorArchitecture="*" name="Sysglade.Desktop" type="win32"/>
+  <assemblyIdentity version="0.1.1.0" processorArchitecture="*" name="Sysglade.Desktop" type="win32"/>
   <description>Sysglade — Windows Performance &amp; Diagnostics Utility</description>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
     <security>

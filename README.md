@@ -30,7 +30,7 @@ Go to the [**Releases page**](https://github.com/zeitfiel-dev/sysglade/releases/
 ### Verify Your Download (SHA-256)
 Every release includes `SHA256SUMS.txt`. You can verify your file in PowerShell:
 ```powershell
-Get-FileHash .\Sysglade-v0.1.0-win64-setup.exe -Algorithm SHA256
+Get-FileHash .\Sysglade-v0.1.1-win64-setup.exe -Algorithm SHA256
 ```
 
 ---

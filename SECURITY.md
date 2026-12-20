@@ -21,7 +21,7 @@ For a detailed Turkish transparency breakdown, see [`SECURITY_AND_TRUST.md`](SEC
   - External pull requests are reviewed and approved by `@zeitfiel-dev` before merge.
 - **Verification:** Until official CA code signing via [SignPath Foundation](https://signpath.org/) is active (see `README.md`), releases ship with SHA-256 checksums (`SHA256SUMS.txt`). Always verify the downloaded file's hash before running it:
   ```powershell
-  Get-FileHash .\Sysglade-v0.1.0-win64-setup.exe -Algorithm SHA256
+  Get-FileHash .\Sysglade-v0.1.1-win64-setup.exe -Algorithm SHA256
   ```
 
 ## Disclaimer

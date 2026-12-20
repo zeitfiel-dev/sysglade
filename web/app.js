@@ -6979,7 +6979,7 @@
     try {
       const lc = await api('/api/app/lifecycle');
       state.lifecycle = lc;
-      if ($('appVersionBadge')) $('appVersionBadge').textContent = `v${lc.version || '0.1.0'}`;
+      if ($('appVersionBadge')) $('appVersionBadge').textContent = `v${lc.version || '0.1.1'}`;
       if ($('updateRepoInput') && lc.update_repo) $('updateRepoInput').value = lc.update_repo;
       renderAutostartState(lc.autostart);
     } catch (_) {}

@@ -23,7 +23,7 @@ Sysglade, reklamlı ve kapalı kutu "PC Optimizer" araçlarına alternatif olara
 Bağımsız ve yeni yazılımlarda Authenticode kod imzası (EV/OV sertifikası) alınana kadar Windows SmartScreen uyarı gösterebilir. İndirdiğiniz dosyanın değiştirilmediğini doğrulamak için:
 
 ```powershell
-Get-FileHash .\Sysglade-v0.1.0-win64-portable.exe -Algorithm SHA256
+Get-FileHash .\Sysglade-v0.1.1-win64-portable.exe -Algorithm SHA256
 ```
 
 Hesaplanan SHA-256 özetini sürüm sayfasındaki `SHA256SUMS.txt` dosyası ve VirusTotal arama sonucuyla birebir karşılaştırabilirsiniz.
