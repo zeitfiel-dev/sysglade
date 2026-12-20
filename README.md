@@ -4,9 +4,9 @@
 
 # Sysglade
 
-**Lightweight, transparent, open-source Windows 10/11 performance & maintenance cockpit built in pure Rust.**
+**A lightweight, transparent, open-source Windows 10/11 performance and maintenance utility built entirely in Rust.**
 
-Zero ads · Zero telemetry · Zero kernel drivers · 1-click reversible snapshots · 11 languages
+Zero ads · Zero telemetry · Zero kernel drivers · One-click reversible snapshots · 11 languages
 
 [![CI](https://github.com/zeitfiel-dev/sysglade/actions/workflows/ci.yml/badge.svg)](https://github.com/zeitfiel-dev/sysglade/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/zeitfiel-dev/sysglade?include_prereleases&label=Download)](https://github.com/zeitfiel-dev/sysglade/releases/latest)
@@ -22,8 +22,8 @@ Zero ads · Zero telemetry · Zero kernel drivers · 1-click reversible snapshot
 
 Go to the [**Releases page**](https://github.com/zeitfiel-dev/sysglade/releases/latest) and choose:
 
-- **Installer (recommended):** `Sysglade-vX.Y.Z-win64-setup.exe` — Installs for your user account (no forced admin rights), with optional desktop shortcut and minimized Windows startup.
-- **Portable:** `Sysglade-vX.Y.Z-win64-portable.exe` (or `.zip`) — Single standalone executable, no installation required.
+- **Installer (recommended):** `Sysglade-vX.Y.Z-win64-setup.exe` — Installs for your user account without requiring administrator privileges, with an optional desktop shortcut and an option that starts minimized to the system tray.
+- **Portable:** `Sysglade-vX.Y.Z-win64-portable.exe` (or `.zip`) — A single standalone executable that requires no installation.
 
 > **Requirements:** Windows 10/11 (x64) with Microsoft Edge WebView2 Runtime (pre-installed on Windows 11 and modern Windows 10).
 
@@ -38,32 +38,32 @@ Get-FileHash .\Sysglade-v0.1.0-win64-setup.exe -Algorithm SHA256
 ## Features
 
 - **Smart Optimization & Performance Modes**
-  - **Gaming**, **Balanced**, and **Work & Creator** profiles — with 1-click automatic switching when you launch a game or heavy app, and automatic restore when it closes.
-  - Never modifies your Windows Power Plan, voltages, or BIOS fan curves.
-  - Uses Windows' official **EcoQoS (Efficiency Mode)** API to ease background browsers/helpers while strictly protecting games, anti-cheat engines, Discord, OBS, and core OS processes.
+  - **Gaming**, **Balanced**, and **Work & Creator** profiles — with automatic one-click switching when you launch a game or resource-intensive app, and automatic restoration when it closes.
+  - Never modifies your Windows Power Plan, CPU/GPU voltages, or BIOS fan curves.
+  - Uses the official Windows **EcoQoS (Efficiency Mode)** API to reduce resource usage for background browsers and helper processes while strictly protecting games, anti-cheat engines, Discord, OBS, and core OS processes.
 - **Live Anomaly Guard ("Inspect & Fix")**
-  - Lightweight, game-aware background monitor with sustained-load thresholds, hysteresis, and per-process cooldowns so it won't spam you mid-match.
-  - Pauses GPU thermal polling (`nvidia-smi`) while hidden or in fullscreen games to avoid micro-stutters.
-  - Clicking **Inspect & Fix** identifies the actual culprit (game, background browser, Windows Defender, Windows Update, launcher, etc.) and offers targeted 1-click EcoQoS throttling, RAM trimming, or 1-hour mute.
+  - Lightweight, game-aware background monitor with sustained-load thresholds, hysteresis, and per-process cooldowns so it will not interrupt you mid-match.
+  - Pauses GPU thermal polling (`nvidia-smi`) while the window is hidden or during fullscreen games to avoid micro-stutters.
+  - Clicking **Inspect & Fix** identifies the actual culprit (game, background browser, Windows Defender, Windows Update, launcher, etc.) and lets you apply targeted one-click EcoQoS throttling, free background RAM, or mute notifications for one hour.
 - **Smart DNS & Network Quality**
-  - Benchmarks Cloudflare, Google Public DNS, AdGuard DNS, OpenDNS, and Quad9 from your line, applies the fastest DNS with automatic backup, and resets to DHCP in 1 click.
-  - Built-in ping, jitter, packet loss, and bufferbloat check plus reversible TCP/IP low-latency settings.
+  - Benchmarks Cloudflare, Google Public DNS, AdGuard DNS, OpenDNS, and Quad9 on your network connection, applies the fastest DNS with automatic backup, and restores the default DHCP settings with one click.
+  - Built-in ping, jitter, packet loss, and bufferbloat tests, plus reversible Windows TCP/IP low-latency settings.
 - **Error Center (Stutter & Crash Audit)**
-  - Reads Windows Event Logs to surface GPU driver resets, app crashes/hangs, disk stalls, and failing background services with plain-language explanations, guided 1-click fixes, and a separate Resolved list.
+  - Reads Windows Event Logs to surface GPU driver resets, application crashes or hangs, disk stalls, and failing background services with plain-language explanations, guided one-click fixes, and a separate Resolved list.
 - **Storage & Apps**
-  - **Caches & Temp Cleanup** and **Old Downloads** (highlights files unopened for 30+ days) — sends files to the Windows Recycle Bin and shows an optional review/empty prompt on exit.
-  - **App Uninstaller** (compact native-icon list with standard uninstall, force remove, and leftover file/registry scan — permanently removes only confirmed items).
+  - **Caches & Temp Cleanup** and **Older Downloads** (highlights files unopened for 30+ days) — moves files to the Windows Recycle Bin and shows an optional review or empty prompt on exit.
+  - **App Uninstaller** — compact native-icon list with standard uninstall, force removal, and leftover file/registry scanning (permanently removes only items you explicitly confirm).
   - **Startup Apps & Scheduled Tasks** — reversible via Windows' native `StartupApproved` registry keys.
   - **Hardware, Drivers, System Integrity (`sfc`) & Storage Radar** overview.
-- **Backups & 1-Click Undo**
-  - Every configuration change creates a restore snapshot, plus a preserved original system baseline (**Restore Original**).
+- **Backups & One-Click Undo**
+  - Every configuration change creates a restore snapshot, alongside a preserved original system baseline (**Restore Original**).
 - **SSD-Safe by Design**
   - **Read-only metadata scans:** System scans inspect file sizes, timestamps, and registry entries without writing to disk or hashing file contents.
-  - **Zero write amplification:** Never auto-deletes browser/shader caches on boot, never defragments SSDs, and never runs free-space wipes.
-  - **Zero-I/O tray boot & toggleable startup scan:** Deferred automatically while minimized in the system tray, and optional via **Settings → Auto-Scan on Startup**.
+  - **Zero write amplification:** Never auto-deletes browser or shader caches on startup, never defragments SSDs, and never runs free-space wipes.
+  - **Zero-I/O tray startup & toggleable scan:** Automatically defers scanning while minimized in the system tray, and can be toggled anytime via **Settings → Auto-Scan on Startup**.
 - **Modern UI & 11 Languages**
-  - Responsive Obsidian-Emerald dark theme and Warm Cream light theme, custom frameless tray menu, and non-focus-stealing bottom-right alert card.
-  - Automatic Windows display language detection with full UI + backend translations: **English, Türkçe, Español, Deutsch, Français, Italiano, Português, Русский, 日本語, 한국어, 简体中文**.
+  - Responsive Poplar Forest dark theme and Warm Cream light theme, a custom frameless tray menu, and a non-focus-stealing bottom-right notification card.
+  - Automatic Windows display language detection with complete UI and backend translations: **English, Türkçe, Español, Deutsch, Français, Italiano, Português, Русский, 日本語, 한국어, 简体中文**.
 
 ---
 

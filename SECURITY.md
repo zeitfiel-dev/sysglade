@@ -8,7 +8,7 @@ If you discover a security vulnerability in **Sysglade**, please report it respo
 - **No kernel drivers:** Sysglade only calls standard, documented Win32 / Windows APIs and system tools (`SetProcessInformation` / EcoQoS, `SHFileOperationW`, `SHQueryUserNotificationState`, `EmptyWorkingSet`, `netsh`, `ipconfig`, `schtasks`, and standard `HKCU` registry keys).
 - **No Power Plan, voltage, or BIOS fan modifications:** Performance Modes never touch Windows Power Plans, CPU/GPU voltages, or BIOS PWM fan curves.
 - **Game & system process protection:** EcoQoS background throttling strictly refuses to modify games, anti-cheat services (Vanguard, EAC, BattlEye, FACEIT), voice/streaming apps (Discord, OBS), Windows Defender, Windows Update, and core OS processes.
-- **Reversible by default:** System tweaks save an automatic snapshot before applying and can be reverted in 1 click (including restoring the original baseline). Storage & Old Downloads cleanup moves files to the Windows Recycle Bin (with an optional review prompt on exit).
+- **Reversible by default:** System tweaks save an automatic snapshot before applying and can be reverted with one click (including restoring the original baseline). Storage and Older Downloads cleanup moves files to the Windows Recycle Bin, with an optional review prompt on exit.
 - **Explicit permanent removal:** The **App Uninstaller** invokes each app's own uninstaller and, only after explicit user confirmation, permanently removes selected leftover files and registry entries (it does not send them to the Recycle Bin).
 
 For a detailed Turkish transparency breakdown, see [`SECURITY_AND_TRUST.md`](SECURITY_AND_TRUST.md).
