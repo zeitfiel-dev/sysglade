@@ -1,4 +1,4 @@
-/* Sysglade — 3D Liquid Glass Poplar Forest Theme (Default) + Health-Reactive Aura & Optional Light */
+/* Sysglade — 3D Liquid Glass Midnight-Navy & Poplar Forest Theme (Default) + Optional Light */
 
 :root {
   color-scheme: light dark;
@@ -10,39 +10,39 @@
   color-scheme: dark;
 }
 :root {
-  --bg-deep: light-dark(#EFE9DC, #040806);
-  --bg-mid: light-dark(#E7DFCE, #08120D);
-  --bg-end: light-dark(#F3EEE4, #040907);
-  /* Palette: Poplar Forest #007A53, Straken Green #5E7E29, Irish #025F1D, Violet Hush #E5E1E6, Jungle Deep #004D23 */
-  --bg-aurora-1: light-dark(rgba(0, 122, 83, 0.10), rgba(0, 122, 83, 0.28));
-  --bg-aurora-2: light-dark(rgba(94, 126, 41, 0.10), rgba(0, 77, 35, 0.34));
-  --bg-aurora-3: light-dark(rgba(168, 154, 132, 0.10), rgba(94, 126, 41, 0.14));
+  --bg-deep: light-dark(#EFE9DC, #080D17);
+  --bg-mid: light-dark(#E7DFCE, #0E1626);
+  --bg-end: light-dark(#F3EEE4, #0A1220);
+  /* Midnight-Navy surfaces unified with modal dialogs + Poplar Forest #007A53 emerald accents */
+  --bg-aurora-1: light-dark(rgba(0, 122, 83, 0.10), rgba(30, 58, 102, 0.28));
+  --bg-aurora-2: light-dark(rgba(94, 126, 41, 0.10), rgba(18, 40, 74, 0.34));
+  --bg-aurora-3: light-dark(rgba(168, 154, 132, 0.10), rgba(0, 122, 83, 0.10));
 
   --bg-page: var(--bg-deep);
-  --bg-card: light-dark(rgba(249, 245, 237, 0.88), rgba(10, 22, 17, 0.68));
-  --bg-card-2: light-dark(rgba(243, 237, 226, 0.84), rgba(6, 14, 10, 0.78));
+  --bg-card: light-dark(rgba(249, 245, 237, 0.88), rgba(14, 22, 38, 0.72));
+  --bg-card-2: light-dark(rgba(243, 237, 226, 0.84), rgba(10, 16, 28, 0.82));
   --glass-fill: light-dark(
     linear-gradient(135deg, rgba(251, 248, 241, 0.94) 0%, rgba(244, 239, 229, 0.82) 55%, rgba(235, 231, 223, 0.78) 100%),
-    linear-gradient(135deg, rgba(229, 225, 230, 0.065) 0%, rgba(9, 20, 15, 0.70) 50%, rgba(0, 77, 35, 0.18) 100%)
+    linear-gradient(135deg, rgba(22, 34, 54, 0.78) 0%, rgba(12, 19, 32, 0.86) 55%, rgba(10, 22, 34, 0.82) 100%)
   );
   --glass-sub-fill: light-dark(
     linear-gradient(140deg, rgba(250, 246, 238, 0.90), rgba(241, 235, 223, 0.78)),
-    linear-gradient(140deg, rgba(229, 225, 230, 0.045), rgba(7, 16, 12, 0.64))
+    linear-gradient(140deg, rgba(22, 34, 54, 0.56), rgba(10, 16, 28, 0.76))
   );
   --glass-sheen: light-dark(
     linear-gradient(90deg, transparent, rgba(255, 252, 245, 0.92) 30%, rgba(0, 122, 83, 0.28) 70%, transparent),
-    linear-gradient(90deg, transparent, rgba(229, 225, 230, 0.24) 28%, rgba(0, 122, 83, 0.48) 68%, transparent)
+    linear-gradient(90deg, transparent, rgba(186, 208, 240, 0.22) 28%, rgba(47, 179, 128, 0.36) 68%, transparent)
   );
-  --bg-subtle: light-dark(rgba(245, 240, 230, 0.84), rgba(229, 225, 230, 0.045));
+  --bg-subtle: light-dark(rgba(245, 240, 230, 0.84), rgba(148, 179, 224, 0.055));
   --bg-hover: light-dark(rgba(0, 122, 83, 0.09), rgba(0, 122, 83, 0.16));
-  --surface-elevated: light-dark(rgba(255, 253, 248, 0.96), rgba(229, 225, 230, 0.14));
-  --surface-elevated-border: light-dark(rgba(0, 77, 35, 0.26), rgba(229, 225, 230, 0.22));
-  --border: light-dark(rgba(130, 122, 110, 0.28), rgba(229, 225, 230, 0.13));
-  --border-strong: light-dark(rgba(2, 95, 29, 0.34), rgba(47, 179, 128, 0.34));
+  --surface-elevated: light-dark(rgba(255, 253, 248, 0.96), rgba(148, 179, 224, 0.12));
+  --surface-elevated-border: light-dark(rgba(0, 77, 35, 0.26), rgba(148, 179, 224, 0.22));
+  --border: light-dark(rgba(130, 122, 110, 0.28), rgba(148, 179, 224, 0.14));
+  --border-strong: light-dark(rgba(2, 95, 29, 0.34), rgba(47, 179, 128, 0.36));
 
-  --text-main: light-dark(#1A201C, #EAE7EB);
-  --text-sec: light-dark(#424B45, #B8C3BD);
-  --text-muted: light-dark(#6A726D, #85948C);
+  --text-main: light-dark(#1A201C, #ECEFF4);
+  --text-sec: light-dark(#424B45, #A8B6CB);
+  --text-muted: light-dark(#6A726D, #7B8CA6);
 
   /* Distinct Informational Slate-Blue (separated from forest green) */
   --blue: light-dark(#1D5B8A, #5FA8D3);
@@ -2085,7 +2085,7 @@ dialog::backdrop {
 .geek-table-wrap {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: light-dark(rgba(250, 246, 238, 0.92), rgba(7, 14, 11, 0.90));
+  background: light-dark(rgba(250, 246, 238, 0.92), rgba(10, 16, 28, 0.92));
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -2094,7 +2094,7 @@ dialog::backdrop {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 96px 112px;
   border-bottom: 1px solid var(--border);
-  background: light-dark(rgba(232, 224, 208, 0.86), rgba(12, 24, 19, 0.92));
+  background: light-dark(rgba(232, 224, 208, 0.86), rgba(16, 26, 44, 0.94));
   user-select: none;
 }
 .geek-th {
