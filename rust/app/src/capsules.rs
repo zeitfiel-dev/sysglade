@@ -2227,6 +2227,7 @@ pub fn execute_finding_auto_fix(
                 "amd",
                 "intel",
                 "onedrive",
+                "sysglade",
                 "coreoptimizer",
                 "windows",
                 "audio",

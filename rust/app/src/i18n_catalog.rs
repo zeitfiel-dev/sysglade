@@ -945,11 +945,11 @@ pub fn translate_dynamic(en: &str, lang: &str) -> String {
         };
     }
     static R_UPD_OK: OnceLock<Regex> = OnceLock::new();
-    if let Some(c) = rx(&R_UPD_OK, r"^Core Optimizer is up to date \(v([^)]+)\)\.$").captures(en) {
+    if let Some(c) = rx(&R_UPD_OK, r"^Sysglade is up to date \(v([^)]+)\)\.$").captures(en) {
         return match lang {
-            LANG_FR => format!("Core Optimizer est à jour (v{}).", &c[1]),
-            LANG_RU => format!("Установлена последняя версия Core Optimizer (v{}).", &c[1]),
-            LANG_ZH => format!("Core Optimizer 已是最新版本 (v{})。", &c[1]),
+            LANG_FR => format!("Sysglade est à jour (v{}).", &c[1]),
+            LANG_RU => format!("Установлена последняя версия Sysglade (v{}).", &c[1]),
+            LANG_ZH => format!("Sysglade 已是最新版本 (v{})。", &c[1]),
             _ => fmt_dyn(lang, "@dyn:R_UPD_OK", en, &[&c[1]]),
         };
     }
@@ -1565,8 +1565,8 @@ mod tests {
             let st = translate_dynamic("2 Critical Stutter / Crash Culprit(s) Detected", lang);
             assert_ne!(st, "2 Critical Stutter / Crash Culprit(s) Detected");
 
-            let ev = translate_dynamic("CoreOptimizer.exe Crashed Unexpectedly (Event 1000)", lang);
-            assert!(ev.contains("CoreOptimizer.exe"));
+            let ev = translate_dynamic("Sysglade.exe Crashed Unexpectedly (Event 1000)", lang);
+            assert!(ev.contains("Sysglade.exe"));
             assert!(!ev.contains("Crashed Unexpectedly"));
         }
     }

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <title>Core Optimizer</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23282828'/%3E%3Cg transform='translate(0 22)' fill='none' stroke='%2339CEA3' stroke-width='9.6' stroke-linecap='butt'%3E%3Cpath d='M43.82 12.87A19.2 19.2 0 1 0 45.58 41.58L57.6 29.56'/%3E%3Cpath d='M56.18 43.13A19.2 19.2 0 1 0 54.42 14.42L42.4 26.44'/%3E%3C/g%3E%3C/svg%3E">
+  <title>Sysglade</title>
+  <link rel="icon" type="image/png" href="/assets/sysglade-icon.png">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -13,13 +13,8 @@
     <!-- Clean Top Header -->
     <header class="top-bar">
       <div class="brand-cluster">
-        <div class="brand-mark" aria-hidden="true">
-          <svg class="brand-logo-svg" viewBox="0 0 100 56" fill="none" stroke="currentColor" stroke-width="9.6" stroke-linecap="butt" aria-hidden="true">
-            <path d="M43.82 12.87A19.2 19.2 0 1 0 45.58 41.58L57.6 29.56"/>
-            <path d="M56.18 43.13A19.2 19.2 0 1 0 54.42 14.42L42.4 26.44"/>
-          </svg>
-        </div>
-        <div class="brand-name">Core Optimizer</div>
+        <img class="brand-logo-img brand-logo-dark" src="/assets/sysglade-logo-dark.png" alt="Sysglade" height="28">
+        <img class="brand-logo-img brand-logo-light" src="/assets/sysglade-logo-light.png" alt="Sysglade" height="28">
       </div>
 
       <div class="top-actions">
@@ -550,7 +545,7 @@
         <div class="settings-row">
           <div>
             <strong data-i18n="set_lang_title">Language</strong>
-            <div class="muted sm" data-i18n="set_lang_sub">Choose the interface language for Core Optimizer.</div>
+            <div class="muted sm" data-i18n="set_lang_sub">Choose the interface language for Sysglade.</div>
           </div>
           <select class="auto-cap-select" id="settingsLangSelect" aria-label="Language">
             <option value="auto" data-i18n="lang_auto">Automatic (Windows)</option>
@@ -589,6 +584,15 @@
             <span class="badge-pill" id="autostartStatusBadge">Off</span>
             <button type="button" class="btn-tonal sm" id="autostartToggleBtn">Enable</button>
           </div>
+        </div>
+
+        <!-- Auto-Scan on Startup -->
+        <div class="settings-row">
+          <div>
+            <strong data-i18n="set_autoscan_title">Auto-Scan on Startup</strong>
+            <div class="muted sm" data-i18n="set_autoscan_sub">Run a read-only metadata scan when opening the window (deferred while minimized in tray).</div>
+          </div>
+          <input type="checkbox" class="std-check" id="autoScanStartupChk" checked aria-label="Auto-Scan on Startup">
         </div>
 
         <!-- EcoQoS Background Throttling -->
@@ -719,7 +723,7 @@
           </svg>
         </div>
         <div class="confirm-copy">
-          <h1 id="exitConfirmTitle" data-i18n="exit_title">Close Core Optimizer?</h1>
+          <h1 id="exitConfirmTitle" data-i18n="exit_title">Close Sysglade?</h1>
           <p id="exitConfirmDesc" class="muted" data-i18n="exit_desc">Are you sure you want to exit the application?</p>
         </div>
       </div>

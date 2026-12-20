@@ -1,18 +1,18 @@
 <div align="center">
 
-<img src="CoreOptimizer.ico" width="72" height="72" alt="Core Optimizer logo" />
+<img src="Sysglade.ico" width="72" height="72" alt="Sysglade logo" />
 
-# Core Optimizer
+# Sysglade
 
 **Lightweight, transparent, open-source Windows 10/11 performance & maintenance cockpit built in pure Rust.**
 
 Zero ads · Zero telemetry · Zero kernel drivers · 1-click reversible snapshots · 11 languages
 
-[![CI](https://github.com/zeitfiel-dev/core-optimizer/actions/workflows/ci.yml/badge.svg)](https://github.com/zeitfiel-dev/core-optimizer/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/zeitfiel-dev/core-optimizer?include_prereleases&label=Download)](https://github.com/zeitfiel-dev/core-optimizer/releases/latest)
+[![CI](https://github.com/zeitfiel-dev/sysglade/actions/workflows/ci.yml/badge.svg)](https://github.com/zeitfiel-dev/sysglade/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/zeitfiel-dev/sysglade?include_prereleases&label=Download)](https://github.com/zeitfiel-dev/sysglade/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981.svg)](LICENSE)
 
-[**Download Latest Release**](https://github.com/zeitfiel-dev/core-optimizer/releases/latest) · [**Security & Trust**](SECURITY.md) · [**Privacy Policy**](PRIVACY.md) · [**Türkçe Güvenlik Notu**](SECURITY_AND_TRUST.md)
+[**Download Latest Release**](https://github.com/zeitfiel-dev/sysglade/releases/latest) · [**Security & Trust**](SECURITY.md) · [**Privacy Policy**](PRIVACY.md) · [**Türkçe Güvenlik Notu**](SECURITY_AND_TRUST.md)
 
 </div>
 
@@ -20,17 +20,17 @@ Zero ads · Zero telemetry · Zero kernel drivers · 1-click reversible snapshot
 
 ## Download (Windows 10 / 11 — 64-bit)
 
-Go to the [**Releases page**](https://github.com/zeitfiel-dev/core-optimizer/releases/latest) and choose:
+Go to the [**Releases page**](https://github.com/zeitfiel-dev/sysglade/releases/latest) and choose:
 
-- **Installer (recommended):** `CoreOptimizer-vX.Y.Z-win64-setup.exe` — Installs for your user account (no forced admin rights), with optional desktop shortcut and minimized Windows startup.
-- **Portable:** `CoreOptimizer-vX.Y.Z-win64-portable.exe` (or `.zip`) — Single standalone executable, no installation required.
+- **Installer (recommended):** `Sysglade-vX.Y.Z-win64-setup.exe` — Installs for your user account (no forced admin rights), with optional desktop shortcut and minimized Windows startup.
+- **Portable:** `Sysglade-vX.Y.Z-win64-portable.exe` (or `.zip`) — Single standalone executable, no installation required.
 
 > **Requirements:** Windows 10/11 (x64) with Microsoft Edge WebView2 Runtime (pre-installed on Windows 11 and modern Windows 10).
 
 ### Verify Your Download (SHA-256)
 Every release includes `SHA256SUMS.txt`. You can verify your file in PowerShell:
 ```powershell
-Get-FileHash .\CoreOptimizer-v0.1.0-win64-setup.exe -Algorithm SHA256
+Get-FileHash .\Sysglade-v0.1.0-win64-setup.exe -Algorithm SHA256
 ```
 
 ---
@@ -57,6 +57,10 @@ Get-FileHash .\CoreOptimizer-v0.1.0-win64-setup.exe -Algorithm SHA256
   - **Hardware, Drivers, System Integrity (`sfc`) & Storage Radar** overview.
 - **Backups & 1-Click Undo**
   - Every configuration change creates a restore snapshot, plus a preserved original system baseline (**Restore Original**).
+- **SSD-Safe by Design**
+  - **Read-only metadata scans:** System scans inspect file sizes, timestamps, and registry entries without writing to disk or hashing file contents.
+  - **Zero write amplification:** Never auto-deletes browser/shader caches on boot, never defragments SSDs, and never runs free-space wipes.
+  - **Zero-I/O tray boot & toggleable startup scan:** Deferred automatically while minimized in the system tray, and optional via **Settings → Auto-Scan on Startup**.
 - **Modern UI & 11 Languages**
   - Responsive Obsidian-Emerald dark theme and Warm Cream light theme, custom frameless tray menu, and non-focus-stealing bottom-right alert card.
   - Automatic Windows display language detection with full UI + backend translations: **English, Türkçe, Español, Deutsch, Français, Italiano, Português, Русский, 日本語, 한국어, 简体中文**.
@@ -82,7 +86,7 @@ Packaged outputs (`setup.exe`, `portable.exe`, `portable.zip`, `SHA256SUMS.txt`,
 
 ## Transparency, Privacy & Code Signing
 
-- **Privacy:** Core Optimizer collects **no telemetry or personal data** and shows **no ads**. Read the full [Privacy Policy](PRIVACY.md).
+- **Privacy:** Sysglade collects **no telemetry or personal data** and shows **no ads**. Read the full [Privacy Policy](PRIVACY.md).
 - **Security:** All actions use standard documented Windows APIs with no kernel drivers. Read [SECURITY.md](SECURITY.md) (or [SECURITY_AND_TRUST.md](SECURITY_AND_TRUST.md) in Turkish).
 - **Code Signing Policy:**
   - Official releases are built transparently from this repository on GitHub-hosted `windows-latest` runners via [`.github/workflows/release.yml`](.github/workflows/release.yml).
@@ -93,9 +97,9 @@ Packaged outputs (`setup.exe`, `portable.exe`, `portable.zip`, `SHA256SUMS.txt`,
 
 ## Disclaimer
 
-Core Optimizer is a system maintenance utility provided **"as is"**, without warranty of any kind, express or implied, under the [MIT License](LICENSE).
+Sysglade is a system maintenance utility provided **"as is"**, without warranty of any kind, express or implied, under the [MIT License](LICENSE).
 
-While Core Optimizer intentionally avoids critical low-level modifications (it does **not** install kernel drivers or change Windows Power Plans, CPU/GPU voltages, or BIOS fan curves) and saves automatic reversible snapshots before applying system tweaks, **you use this software at your own risk**:
+While Sysglade intentionally avoids critical low-level modifications (it does **not** install kernel drivers or change Windows Power Plans, CPU/GPU voltages, or BIOS fan curves) and saves automatic reversible snapshots before applying system tweaks, **you use this software at your own risk**:
 
 - Always review the selected items before applying changes, emptying the Windows Recycle Bin, or confirming permanent leftover removal in the **App Uninstaller**.
 - Keep regular backups of important personal files on any Windows machine.

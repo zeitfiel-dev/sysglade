@@ -4,51 +4,57 @@
 <meta charset="UTF-8">
 <style>
   :root {
-    --bg: #0A1320;
-    --bg-grad: linear-gradient(145deg, #0E1B2B 0%, #09121E 60%, #0A181A 100%);
-    --text: #F1F5F9;
-    --muted: #94A3B8;
-    --border: rgba(148, 163, 184, 0.16);
-    --tone: #6CC4A1;
-    --tone-soft: rgba(108, 196, 161, 0.13);
-    --tone-border: rgba(108, 196, 161, 0.34);
-    --btn-text: #072119;
-    --close-hover: rgba(255, 255, 255, 0.10);
-    --sheen: inset 0 1px 0 rgba(255, 255, 255, 0.10);
-    --track: rgba(255, 255, 255, 0.08);
+    --bg: #050B08;
+    --bg-grad: linear-gradient(145deg, #091711 0%, #050C09 60%, #04150C 100%);
+    --text: #EAE7EB;
+    --muted: #9AA8A1;
+    --border: rgba(229, 225, 230, 0.14);
+    --tone: #007A53;
+    --tone-ink: #34B88A;
+    --tone-soft: rgba(0, 122, 83, 0.26);
+    --tone-border: rgba(47, 179, 128, 0.48);
+    --btn-text: #FFFFFF;
+    --close-hover: rgba(229, 225, 230, 0.10);
+    --sheen: inset 0 1px 0 rgba(229, 225, 230, 0.10);
+    --track: rgba(229, 225, 230, 0.08);
   }
   [data-theme="light"] {
     --bg: #EFE9DC;
     --bg-grad: linear-gradient(145deg, #F8F4EC 0%, #EFE9DC 60%, #E6DEC9 100%);
-    --text: #1F1B16;
-    --muted: #5C5244;
-    --border: rgba(92, 80, 62, 0.16);
-    --tone: #2B755C;
-    --tone-soft: rgba(43, 117, 92, 0.11);
-    --tone-border: rgba(43, 117, 92, 0.32);
+    --text: #1A201C;
+    --muted: #5C645F;
+    --border: rgba(92, 80, 62, 0.18);
+    --tone: #007A53;
+    --tone-ink: #004D23;
+    --tone-soft: rgba(0, 122, 83, 0.13);
+    --tone-border: rgba(0, 122, 83, 0.40);
     --btn-text: #FFFFFF;
     --close-hover: rgba(0, 0, 0, 0.08);
     --sheen: inset 0 1px 0 rgba(255, 255, 255, 0.78);
     --track: rgba(0, 0, 0, 0.08);
   }
   [data-sev="warn"] {
-    --tone: #F5B971;
-    --tone-soft: rgba(245, 185, 113, 0.14);
-    --tone-border: rgba(245, 185, 113, 0.36);
-    --btn-text: #241303;
+    --tone: #B45309;
+    --tone-ink: #F5A623;
+    --tone-soft: rgba(217, 119, 6, 0.22);
+    --tone-border: rgba(245, 166, 35, 0.48);
+    --btn-text: #FFFFFF;
   }
   [data-theme="light"][data-sev="warn"] {
-    --tone: #A84B08;
+    --tone: #B45309;
+    --tone-ink: #92400E;
     --btn-text: #FFFFFF;
   }
   [data-sev="critical"] {
-    --tone: #F28B8B;
-    --tone-soft: rgba(242, 139, 139, 0.15);
-    --tone-border: rgba(242, 139, 139, 0.38);
-    --btn-text: #260808;
+    --tone: #B91C1C;
+    --tone-ink: #F25C5C;
+    --tone-soft: rgba(220, 38, 38, 0.22);
+    --tone-border: rgba(242, 92, 92, 0.50);
+    --btn-text: #FFFFFF;
   }
   [data-theme="light"][data-sev="critical"] {
-    --tone: #B42323;
+    --tone: #B91C1C;
+    --tone-ink: #991B1B;
     --btn-text: #FFFFFF;
   }
   * {
@@ -103,7 +109,7 @@
     border-radius: 10px;
     background: var(--tone-soft);
     border: 1px solid var(--tone-border);
-    color: var(--tone);
+    color: var(--tone-ink);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -136,7 +142,7 @@
     font-size: 9.8px;
     font-weight: 800;
     letter-spacing: 0.05em;
-    color: var(--tone);
+    color: var(--tone-ink);
     background: var(--tone-soft);
     border: 1px solid var(--tone-border);
     padding: 1.5px 6px;
@@ -235,7 +241,7 @@
       <div class="ico-box" id="icoBox"></div>
       <div class="copy">
         <div class="title-row">
-          <div class="title" id="tTitle">Core Optimizer</div>
+          <div class="title" id="tTitle">Sysglade</div>
           <span class="badge" id="tBadge">TEST</span>
         </div>
         <div class="msg" id="tMsg"></div>
@@ -246,8 +252,8 @@
     </div>
     <div class="bottom">
       <span class="brand">
-        <svg viewBox="0 0 100 56" fill="none" stroke="currentColor" stroke-width="9.6" stroke-linecap="butt"><path d="M43.82 12.87A19.2 19.2 0 1 0 45.58 41.58L57.6 29.56"/><path d="M56.18 43.13A19.2 19.2 0 1 0 54.42 14.42L42.4 26.44"/></svg>
-        Core Optimizer
+        <img src="data:image/png;base64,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" alt="Sysglade" width="16" height="16" style="border-radius:4px;display:block;">
+        Sysglade
       </span>
       <button class="cta" id="inspectBtn">İncele ve Çöz</button>
     </div>
@@ -317,7 +323,7 @@
     if (p.lang) document.documentElement.lang = p.lang;
     const d = TXT[p.lang] || TXT.en;
     document.getElementById('icoBox').innerHTML = ICONS[sev] || ICONS.info;
-    document.getElementById('tTitle').textContent = p.title || 'Core Optimizer';
+    document.getElementById('tTitle').textContent = p.title || 'Sysglade';
     document.getElementById('tMsg').textContent = p.message || '';
     isInfoOnly = sev === 'info';
     document.getElementById('tBadge').textContent = p.badge || d[sev] || d.info;

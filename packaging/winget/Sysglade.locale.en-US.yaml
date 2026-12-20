@@ -1,18 +1,18 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
-PackageIdentifier: CoreOptimizer.CoreOptimizer
+PackageIdentifier: Sysglade.Sysglade
 PackageVersion: 0.1.0
 PackageLocale: en-US
-Publisher: Core Optimizer
-PublisherUrl: https://github.com/zeitfiel-dev/core-optimizer
-PublisherSupportUrl: https://github.com/zeitfiel-dev/core-optimizer/issues
-PrivacyUrl: https://github.com/zeitfiel-dev/core-optimizer/blob/master/PRIVACY.md
-PackageName: Core Optimizer
-PackageUrl: https://github.com/zeitfiel-dev/core-optimizer
+Publisher: Sysglade
+PublisherUrl: https://github.com/zeitfiel-dev/sysglade
+PublisherSupportUrl: https://github.com/zeitfiel-dev/sysglade/issues
+PrivacyUrl: https://github.com/zeitfiel-dev/sysglade/blob/master/PRIVACY.md
+PackageName: Sysglade
+PackageUrl: https://github.com/zeitfiel-dev/sysglade
 License: MIT
-LicenseUrl: https://github.com/zeitfiel-dev/core-optimizer/blob/master/LICENSE
+LicenseUrl: https://github.com/zeitfiel-dev/sysglade/blob/master/LICENSE
 ShortDescription: Lightweight (~11 MB) Rust Windows performance, startup, storage & diagnostics cockpit with 1-click undo.
 Description: >-
-  Core Optimizer is a standalone native Rust desktop utility for Windows 10/11 featuring
+  Sysglade is a standalone native Rust desktop utility for Windows 10/11 featuring
   Smart Optimization auto-switching modes, EcoQoS background throttling, live anomaly inspection,
   Smart DNS & Bufferbloat testing, Windows Event Log Error Center, Recycle Bin-safe cleanup,
   an App Uninstaller, reversible Startup & Scheduled Tasks management, and 11 languages.

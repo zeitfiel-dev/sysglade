@@ -191,7 +191,7 @@ pub fn fan_curve_points(profile: &str) -> Vec<[f64; 2]> {
 
 #[derive(Clone)]
 pub struct AppState {
-    pub inner: Arc<Mutex<CoreOptimizerInner>>,
+    pub inner: Arc<Mutex<SysgladeInner>>,
     pub session_token: Arc<String>,
     pub auto_capsule: Arc<AutoCapsuleWatcher>,
     pub window_actions: Arc<Mutex<Option<WindowActionCallbacks>>>,
@@ -206,7 +206,7 @@ pub struct WindowActionCallbacks {
     pub notify_os: Arc<dyn Fn(String, String, String) -> bool + Send + Sync>,
 }
 
-pub struct CoreOptimizerInner {
+pub struct SysgladeInner {
     pub lang_pref: String,
     pub color_scheme: String,
     pub capsule_prefs: HashMap<String, Vec<String>>,
@@ -216,6 +216,7 @@ pub struct CoreOptimizerInner {
     pub ai_profile: String,
     pub fan_profile: String,
     pub guard_enabled: bool,
+    pub auto_scan_on_startup: bool,
 
     pub system_specs: Option<SystemSpecs>,
     pub scan_result: Option<ScanResult>,
@@ -302,7 +303,7 @@ impl AppState {
             })
             .unwrap_or_default();
 
-        let inner = CoreOptimizerInner {
+        let inner = SysgladeInner {
             lang_pref,
             color_scheme,
             capsule_prefs,
@@ -330,6 +331,10 @@ impl AppState {
                 .to_string(),
             guard_enabled: saved
                 .get("anomaly_guard_enabled")
+                .and_then(Value::as_bool)
+                .unwrap_or(true),
+            auto_scan_on_startup: saved
+                .get("auto_scan_on_startup")
                 .and_then(Value::as_bool)
                 .unwrap_or(true),
             system_specs: None,
@@ -422,6 +427,7 @@ impl AppState {
             m.insert("fan_profile".into(), json!(g.fan_profile));
             m.insert("ai_profile".into(), json!(g.ai_profile));
             m.insert("anomaly_guard_enabled".into(), json!(g.guard_enabled));
+            m.insert("auto_scan_on_startup".into(), json!(g.auto_scan_on_startup));
             m
         };
         save_settings(payload);
@@ -451,6 +457,26 @@ impl AppState {
         };
         if should_rescan {
             let _ = self.start_scan();
+        }
+    }
+
+    pub fn should_auto_scan_on_startup(&self) -> bool {
+        self.inner
+            .lock()
+            .map(|g| g.auto_scan_on_startup)
+            .unwrap_or(true)
+    }
+
+    pub fn trigger_deferred_startup_scan_if_needed(&self) -> bool {
+        let should_run = self
+            .inner
+            .lock()
+            .map(|g| g.auto_scan_on_startup && g.scan_result.is_none() && !g.is_scanning)
+            .unwrap_or(false);
+        if should_run {
+            self.start_scan()
+        } else {
+            false
         }
     }
 
@@ -614,6 +640,7 @@ impl AppState {
                             ))
                         });
                         if let Some((ref prim_name, _)) = primary
+                            && !prim_name.to_ascii_lowercase().starts_with("sysglade")
                             && !prim_name.to_ascii_lowercase().starts_with("coreoptimizer")
                         {
                             let prim_low = prim_name.to_ascii_lowercase();
@@ -630,6 +657,7 @@ impl AppState {
                                 let nl = n.to_ascii_lowercase();
                                 if c >= 12.0
                                     && nl != fg_low
+                                    && !nl.starts_with("sysglade")
                                     && !nl.starts_with("coreoptimizer")
                                     && crate::capsules::match_process_to_capsule(n, &custom_apps)
                                         != Some(crate::capsules::CAPSULE_GAMING)
@@ -1551,5 +1579,18 @@ mod tests {
 
         st.snooze_anomaly("*", "", 300);
         assert!(st.is_anomaly_snoozed("ram_pressure", "anything.exe"));
+    }
+
+    #[test]
+    fn deferred_startup_scan_respects_preference() {
+        let st = AppState::new("test_tok".into(), false);
+        {
+            let mut g = st.inner.lock().unwrap();
+            g.auto_scan_on_startup = false;
+            g.scan_result = None;
+            g.is_scanning = false;
+        }
+        assert!(!st.should_auto_scan_on_startup());
+        assert!(!st.trigger_deferred_startup_scan_if_needed());
     }
 }

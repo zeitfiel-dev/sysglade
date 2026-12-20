@@ -575,8 +575,8 @@ pub fn scan_heavy_bloat_targets() -> Vec<HeavySpaceItem> {
             severity: "ok".into(),
             status_badge: tr_en("Geri Alınabilir ✓", "Reversible ✓").into(),
             hint: tr_en(
-                "Core Optimizer ile kapatıldı. İstediğiniz zaman tek tıkla geri açabilirsiniz.",
-                "Disabled via Core Optimizer. You can restore it anytime in 1 click.",
+                "Sysglade ile kapatıldı. İstediğiniz zaman tek tıkla geri açabilirsiniz.",
+                "Disabled via Sysglade. You can restore it anytime in 1 click.",
             )
             .into(),
         });

@@ -520,12 +520,12 @@ fn classify_protected_app(name: &str, publisher: &str) -> (bool, String) {
     let low = name.to_ascii_lowercase();
     let pub_low = publisher.to_ascii_lowercase();
 
-    if low.contains("core optimizer") {
+    if low.contains("sysglade") || low.contains("core optimizer") {
         return (
             true,
             tr_en(
-                "Core Optimizer (kendi kendini zorla kaldıramaz)",
-                "Core Optimizer (cannot force-remove itself)",
+                "Sysglade (kendi kendini zorla kaldıramaz)",
+                "Sysglade (cannot force-remove itself)",
             )
             .to_string(),
         );
@@ -1990,7 +1990,9 @@ pub fn run_standard_uninstall(app_id: &str) -> UninstallLaunchResult {
         };
     };
 
-    if app.name.to_ascii_lowercase().contains("core optimizer") {
+    if app.name.to_ascii_lowercase().contains("sysglade")
+        || app.name.to_ascii_lowercase().contains("core optimizer")
+    {
         let lo = scan_app_leftovers(&app, "post_uninstall");
         return UninstallLaunchResult {
             ok: false,
@@ -2000,8 +2002,8 @@ pub fn run_standard_uninstall(app_id: &str) -> UninstallLaunchResult {
             exit_code: None,
             leftovers: lo,
             message: tr_en(
-                "Core Optimizer çalışırken kendi kendini kaldıramaz.",
-                "Core Optimizer cannot uninstall itself while running.",
+                "Sysglade çalışırken kendi kendini kaldıramaz.",
+                "Sysglade cannot uninstall itself while running.",
             )
             .to_string(),
         };

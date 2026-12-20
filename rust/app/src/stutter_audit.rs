@@ -1145,9 +1145,9 @@ mod tests {
         assert_eq!(
             extract_culprit_name(
                 "Application Error",
-                "Hatalı uygulama adı: CoreOptimizer.exe, sürüm: 0.0.0.0"
+                "Hatalı uygulama adı: Sysglade.exe, sürüm: 0.0.0.0"
             ),
-            "CoreOptimizer.exe"
+            "Sysglade.exe"
         );
         assert_eq!(
             extract_culprit_name(

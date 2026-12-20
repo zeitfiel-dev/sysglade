@@ -1,4 +1,4 @@
-# Core Optimizer — Code Signing & Setup Release Guide
+# Sysglade — Code Signing & Setup Release Guide
 
 ## 1. Yerel Geliştirici Sertifikası (Hemen Test ve Lokal İmzalama)
 
@@ -48,7 +48,7 @@ Aşağıdaki seçeneklerden birini edindiğinizde `build-release.ps1` scriptini 
 
 ## 3. Üretilen Dağıtım Çıktıları (`dist/v<sürüm>/`)
 
-- `CoreOptimizer-v<sürüm>-win64-setup.exe` — Inno Setup 6 çok dilli (TR / EN / FR / RU) Windows kurulum sihirbazı (içindeki `CoreOptimizer.exe` ve `setup.exe` ayrı ayrı SHA-256 + zaman damgası ile imzalanır)
-- `CoreOptimizer-v<sürüm>-win64-portable.exe` — Kurulumsuz tek dosya taşınabilir sürüm (imzalı)
-- `CoreOptimizer-v<sürüm>-win64-portable.zip` — Taşınabilir ZIP arşivi
+- `Sysglade-v<sürüm>-win64-setup.exe` — Inno Setup 6 çok dilli (TR / EN / FR / RU) Windows kurulum sihirbazı (içindeki `Sysglade.exe` ve `setup.exe` ayrı ayrı SHA-256 + zaman damgası ile imzalanır)
+- `Sysglade-v<sürüm>-win64-portable.exe` — Kurulumsuz tek dosya taşınabilir sürüm (imzalı)
+- `Sysglade-v<sürüm>-win64-portable.zip` — Taşınabilir ZIP arşivi
 - `SHA256SUMS.txt` ve `RELEASE_NOTES.md` — Doğrulama özetleri

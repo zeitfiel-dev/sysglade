@@ -535,8 +535,8 @@ const KB: &[KbEntry] = &[
         safety_en: "System Protected (Locked)",
         what_tr: "Doğrudan `C:\\Windows\\` altından çalışan çekirdek işletim sistemi bileşenidir (ör. masaüstü kabuğu `explorer.exe` veya klavye/dil giriş yöneticisi `ctfmon.exe`).",
         what_en: "Built-in Windows OS binary under `C:\\Windows\\` (such as Desktop Shell `explorer.exe` or text/keyboard input manager `ctfmon.exe`).",
-        impact_tr: "Kapatılması masaüstünün, görev çubuğunun veya klavye girişinin bozulmasına yol açabileceği için Core Optimizer bu öğeyi kilitli tutar ve kapatma seçeneği sunmaz.",
-        impact_en: "Disabling could break taskbar, desktop, or keyboard input — locked read-only by Core Optimizer for your safety.",
+        impact_tr: "Kapatılması masaüstünün, görev çubuğunun veya klavye girişinin bozulmasına yol açabileceği için Sysglade bu öğeyi kilitli tutar ve kapatma seçeneği sunmaz.",
+        impact_en: "Disabling could break taskbar, desktop, or keyboard input — locked read-only by Sysglade for your safety.",
         undo_tr: "Kilitli olduğu için değiştirilemez.",
         undo_en: "Locked read-only; cannot be modified.",
         act_label_tr: "Başlangıç & Görevleri Aç",
@@ -566,8 +566,8 @@ const KB: &[KbEntry] = &[
         safety_en: "System Protected (Locked)",
         what_tr: "Windows Güvenliği (`SecurityHealth`), antivirüs koruyucuları (`ESET` vb.), Realtek ses servisi (`RtkAudUService`), NVIDIA sürücü konteyneri (`nvcontainer`) veya oyun Anti-Cheat bileşenidir.",
         what_en: "Core security protection (Windows Defender, ESET), Realtek audio driver, NVIDIA container, or game anti-cheat service.",
-        impact_tr: "Kapatılması bilgisayarınızı korumasız bırakabilir, sesi kesebilir veya oyunların açılmasını engelleyebilir. Bu nedenle Core Optimizer tarafından kilitlenmiştir.",
-        impact_en: "Disabling could weaken security, mute audio, or block games from launching — hard-locked by Core Optimizer.",
+        impact_tr: "Kapatılması bilgisayarınızı korumasız bırakabilir, sesi kesebilir veya oyunların açılmasını engelleyebilir. Bu nedenle Sysglade tarafından kilitlenmiştir.",
+        impact_en: "Disabling could weaken security, mute audio, or block games from launching — hard-locked by Sysglade.",
         undo_tr: "Kilitli olduğu için yanlışlıkla kapatılamaz.",
         undo_en: "Hard-locked to prevent accidental disabling.",
         act_label_tr: "Başlangıç & Görevleri Aç",
@@ -700,8 +700,8 @@ pub fn explain_item(
                 .into()
             },
             impact_if_changed: tr_en(
-                "Kapatılması sistem kararlılığını, güvenliği veya donanım işlevlerini bozabileceği için Core Optimizer bu öğeyi salt-okunur kilitli tutar.",
-                "Locked read-only by Core Optimizer because disabling it could impair system stability, security, or core hardware.",
+                "Kapatılması sistem kararlılığını, güvenliği veya donanım işlevlerini bozabileceği için Sysglade bu öğeyi salt-okunur kilitli tutar.",
+                "Locked read-only by Sysglade because disabling it could impair system stability, security, or core hardware.",
             )
             .into(),
             undo_info: tr_en(
@@ -729,8 +729,8 @@ pub fn explain_item(
             "Auto-starting shortcut placed in your Windows Startup folder.",
         ),
         _ => tr_en(
-            "Core Optimizer tarafından tespit edilen isteğe bağlı sistem/uygulama öğesidir.",
-            "Optional system or application entry detected by Core Optimizer.",
+            "Sysglade tarafından tespit edilen isteğe bağlı sistem/uygulama öğesidir.",
+            "Optional system or application entry detected by Sysglade.",
         ),
     };
 

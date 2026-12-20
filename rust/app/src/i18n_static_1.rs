@@ -21,10 +21,10 @@ pub fn lookup_part1(en: &str, lang: &str) -> Option<&'static str> {
             "Критическая запись автозагрузки, связанная с Windows, защитой или основными драйверами.",
             "与 Windows 系统、安全防护或核心硬件驱动相关的关键启动项。",
         ),
-        "Locked read-only by Core Optimizer because disabling it could impair system stability, security, or core hardware." => (
-            "Verrouillé en lecture seule par Core Optimizer car sa désactivation pourrait nuire à la stabilité, la sécurité ou au matériel.",
-            "Заблокировано Core Optimizer только для чтения, так как отключение может нарушить стабильность, защиту или работу оборудования.",
-            "已被 Core Optimizer 锁定为只读，禁用此项可能会影响系统稳定性、安全性或核心硬件功能。",
+        "Locked read-only by Sysglade because disabling it could impair system stability, security, or core hardware." => (
+            "Verrouillé en lecture seule par Sysglade car sa désactivation pourrait nuire à la stabilité, la sécurité ou au matériel.",
+            "Заблокировано Sysglade только для чтения, так как отключение может нарушить стабильность, защиту или работу оборудования.",
+            "已被 Sysglade 锁定为只读，禁用此项可能会影响系统稳定性、安全性或核心硬件功能。",
         ),
         "Protected against modification." => (
             "Protégé contre toute modification.",
@@ -46,10 +46,10 @@ pub fn lookup_part1(en: &str, lang: &str) -> Option<&'static str> {
             "Ярлык автозапуска, расположенный в папке «Автозагрузка» Windows.",
             "位于 Windows 启动文件夹中的自动启动快捷方式。",
         ),
-        "Optional system or application entry detected by Core Optimizer." => (
-            "Entrée système ou applicative facultative détectée par Core Optimizer.",
-            "Необязательная системная или прикладная запись, обнаруженная Core Optimizer.",
-            "Core Optimizer 检测到的可选系统或应用程序条目。",
+        "Optional system or application entry detected by Sysglade." => (
+            "Entrée système ou applicative facultative détectée par Sysglade.",
+            "Необязательная системная или прикладная запись, обнаруженная Sysglade.",
+            "Sysglade 检测到的可选系统或应用程序条目。",
         ),
         "Optional App / Task" => (
             "Application / tâche facultative",
@@ -418,10 +418,10 @@ pub fn lookup_part1(en: &str, lang: &str) -> Option<&'static str> {
             "已禁用随 Windows 启动。",
         ),
         "Windows only." => ("Windows uniquement.", "Только для Windows.", "仅支持 Windows。"),
-        "Invalid GitHub repository format — e.g. owner/core-optimizer" => (
-            "Format de dépôt GitHub invalide — ex. owner/core-optimizer",
-            "Неверный формат репозитория GitHub — напр. owner/core-optimizer",
-            "GitHub 仓库格式无效 — 例如 owner/core-optimizer",
+        "Invalid GitHub repository format — e.g. owner/sysglade" => (
+            "Format de dépôt GitHub invalide — ex. owner/sysglade",
+            "Неверный формат репозитория GitHub — напр. owner/sysglade",
+            "GitHub 仓库格式无效 — 例如 owner/sysglade",
         ),
         "Update repository not configured yet — enter your GitHub 'owner/repo' to check latest releases in 1 click." => (
             "Dépôt de mise à jour non configuré — saisissez « owner/repo » GitHub pour vérifier les nouvelles versions en 1 clic.",
@@ -460,10 +460,10 @@ pub fn lookup_part1(en: &str, lang: &str) -> Option<&'static str> {
         ),
 
         // ---- app_uninstaller.rs ----
-        "Core Optimizer (cannot force-remove itself)" => (
-            "Core Optimizer (ne peut pas se supprimer lui-même)",
-            "Core Optimizer (не может удалить сам себя)",
-            "Core Optimizer（无法强制删除自身）",
+        "Sysglade (cannot force-remove itself)" => (
+            "Sysglade (ne peut pas se supprimer lui-même)",
+            "Sysglade (не может удалить сам себя)",
+            "Sysglade（无法强制删除自身）",
         ),
         "System Runtime Component" => (
             "Composant d’exécution système",
@@ -512,10 +512,10 @@ pub fn lookup_part1(en: &str, lang: &str) -> Option<&'static str> {
             "在已安装列表中未找到该应用（可能已被卸载）。",
         ),
         "Application not found." => ("Application introuvable.", "Приложение не найдено.", "未找到应用程序。"),
-        "Core Optimizer cannot uninstall itself while running." => (
-            "Core Optimizer ne peut pas se désinstaller pendant qu’il fonctionne.",
-            "Core Optimizer не может удалить себя во время работы.",
-            "Core Optimizer 运行时无法卸载自身。",
+        "Sysglade cannot uninstall itself while running." => (
+            "Sysglade ne peut pas se désinstaller pendant qu’il fonctionne.",
+            "Sysglade не может удалить себя во время работы.",
+            "Sysglade 运行时无法卸载自身。",
         ),
         "Invalid Store package name." => (
             "Nom de paquet Microsoft Store invalide.",
@@ -1009,7 +1009,7 @@ pub fn lookup_part1(en: &str, lang: &str) -> Option<&'static str> {
         ),
 
         // ---- desktop.rs ----
-        "Show Core Optimizer" => ("Afficher Core Optimizer", "Показать Core Optimizer", "显示 Core Optimizer"),
+        "Show Sysglade" => ("Afficher Sysglade", "Показать Sysglade", "显示 Sysglade"),
         "Quick Health Scan" => (
             "Analyse rapide du système",
             "Быстрая проверка системы",
@@ -1043,10 +1043,10 @@ pub fn lookup_part1(en: &str, lang: &str) -> Option<&'static str> {
         ),
 
         // ---- diag_report.rs ----
-        "Core Optimizer — System & Diagnostics Report" => (
-            "Core Optimizer — Rapport système et diagnostic",
-            "Core Optimizer — Системный и диагностический отчёт",
-            "Core Optimizer — 系统与诊断报告",
+        "Sysglade — System & Diagnostics Report" => (
+            "Sysglade — Rapport système et diagnostic",
+            "Sysglade — Системный и диагностический отчёт",
+            "Sysglade — 系统与诊断报告",
         ),
         "Generated" => ("Généré le", "Создано", "生成时间"),
         "Version" => ("Version", "Версия", "版本"),

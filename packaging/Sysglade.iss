@@ -1,17 +1,17 @@
-; Core Optimizer — Inno Setup 6 Installer Script
-; Build manually via: iscc /DAppVersion=0.1.0 /DAppSourceExe=..\CoreOptimizer.exe packaging\CoreOptimizer.iss
+; Sysglade — Inno Setup 6 Installer Script
+; Build manually via: iscc /DAppVersion=0.1.0 /DAppSourceExe=..\Sysglade.exe packaging\Sysglade.iss
 ; Or automatically via: .\packaging\build-release.ps1 -AutoDevCert
 
 #ifndef AppVersion
   #define AppVersion "0.1.0"
 #endif
 #ifndef AppSourceExe
-  #define AppSourceExe "..\CoreOptimizer.exe"
+  #define AppSourceExe "..\Sysglade.exe"
 #endif
-#define AppName "Core Optimizer"
-#define AppPublisher "Core Optimizer"
-#define AppExeName "CoreOptimizer.exe"
-#define AppURL "https://github.com/zeitfiel-dev/core-optimizer"
+#define AppName "Sysglade"
+#define AppPublisher "Sysglade"
+#define AppExeName "Sysglade.exe"
+#define AppURL "https://github.com/zeitfiel-dev/sysglade"
 
 [Setup]
 AppId={{7B6F5C42-3A91-4B2A-9D8E-1F2E3D4C5B6A}
@@ -36,8 +36,8 @@ PrivilegesRequiredOverridesAllowed=dialog
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=..\dist\v{#AppVersion}
-OutputBaseFilename=CoreOptimizer-v{#AppVersion}-win64-setup
-SetupIconFile=..\CoreOptimizer.ico
+OutputBaseFilename=Sysglade-v{#AppVersion}-win64-setup
+SetupIconFile=..\Sysglade.ico
 UninstallDisplayName={#AppName}
 UninstallDisplayIcon={app}\{#AppExeName}
 Compression=lzma2/ultra64
@@ -71,7 +71,7 @@ Name: "{group}\{cm:UninstallProgram,{#AppName}}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
 
 [Registry]
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "CoreOptimizer"; ValueData: """{app}\{#AppExeName}"" --minimized"; Flags: uninsdeletevalue; Tasks: autostart
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Sysglade"; ValueData: """{app}\{#AppExeName}"" --minimized"; Flags: uninsdeletevalue; Tasks: autostart
 
 [Run]
 Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(AppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent

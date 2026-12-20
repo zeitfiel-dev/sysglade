@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
   Creates or locates a local SHA-256 Authenticode Developer Code Signing certificate
-  for Core Optimizer in Cert:\CurrentUser\My and exports the public .cer file.
+  for Sysglade in Cert:\CurrentUser\My and exports the public .cer file.
 .NOTES
   - Private key stays strictly in the local Windows Certificate Store (never committed to Git).
   - Self-signed certificates are trusted locally (and on test machines where the .cer is imported).
@@ -9,8 +9,8 @@
     use a commercially issued certificate (Azure Trusted Signing, Certum, DigiCert, Sectigo, SignPath).
 #>
 param(
-    [string]$Subject = "CN=Core Optimizer",
-    [string]$FriendlyName = "Core Optimizer Local Code Signing",
+    [string]$Subject = "CN=Sysglade",
+    [string]$FriendlyName = "Sysglade Local Code Signing",
     [int]$ValidYears = 5,
     [switch]$ForceNew,
     [switch]$TrustLocalMachine
@@ -24,7 +24,7 @@ $certDir = Join-Path $PSScriptRoot "certs"
 if (-not (Test-Path -LiteralPath $certDir)) {
     New-Item -ItemType Directory -Path $certDir -Force | Out-Null
 }
-$cerPath = Join-Path $certDir "CoreOptimizer-DevCodeSign.cer"
+$cerPath = Join-Path $certDir "Sysglade-DevCodeSign.cer"
 
 $existing = $null
 if (-not $ForceNew) {

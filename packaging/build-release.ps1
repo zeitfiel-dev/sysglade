@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Core Optimizer - Release, Code Signing & Setup Packager (Windows PowerShell 5.1+)
+  Sysglade - Release, Code Signing & Setup Packager (Windows PowerShell 5.1+)
 .DESCRIPTION
   Builds (or packages an existing) release binary into dist/v<version>/ with:
     - Optional Authenticode SHA-256 + RFC 3161 timestamp signing via signtool.exe
@@ -37,7 +37,7 @@ if (-not $verMatch.Success) {
     throw "Could not parse version from $cargoToml"
 }
 $version = $verMatch.Groups[1].Value
-Write-Host "=== Core Optimizer Release Packager v$version ===" -ForegroundColor Cyan
+Write-Host "=== Sysglade Release Packager v$version ===" -ForegroundColor Cyan
 
 # Environment variable overrides for CI/CD or commercial certificates
 if ([string]::IsNullOrWhiteSpace($SignThumbprint) -and $env:CORE_OPTIMIZER_SIGN_THUMBPRINT) {
@@ -52,14 +52,14 @@ if ([string]::IsNullOrWhiteSpace($SignPfxPassword) -and $env:CORE_OPTIMIZER_SIGN
 
 if ($AutoDevCert -and [string]::IsNullOrWhiteSpace($SignThumbprint) -and [string]::IsNullOrWhiteSpace($SignPfx)) {
     $devCert = Get-ChildItem Cert:\CurrentUser\My -CodeSigningCert -ErrorAction SilentlyContinue |
-        Where-Object { $_.Subject -eq "CN=Core Optimizer" -and $_.NotAfter -gt (Get-Date) } |
+        Where-Object { $_.Subject -eq "CN=Sysglade" -and $_.NotAfter -gt (Get-Date) } |
         Sort-Object NotAfter -Descending |
         Select-Object -First 1
     if ($devCert) {
         $SignThumbprint = $devCert.Thumbprint
         Write-Host "Using local Code Signing certificate: $SignThumbprint" -ForegroundColor Cyan
     } else {
-        Write-Warning "No local 'CN=Core Optimizer' Code Signing certificate found. Run .\packaging\setup-dev-cert.ps1 first."
+        Write-Warning "No local 'CN=Sysglade' Code Signing certificate found. Run .\packaging\setup-dev-cert.ps1 first."
     }
 }
 
@@ -78,9 +78,9 @@ if (-not $SkipBuild) {
     }
 }
 
-$srcExe = Join-Path $repoRoot "rust\app\target\release\CoreOptimizer.exe"
+$srcExe = Join-Path $repoRoot "rust\app\target\release\Sysglade.exe"
 if (-not (Test-Path -LiteralPath $srcExe)) {
-    $fallbackExe = Join-Path $repoRoot "CoreOptimizer.exe"
+    $fallbackExe = Join-Path $repoRoot "Sysglade.exe"
     if (Test-Path -LiteralPath $fallbackExe) {
         $srcExe = $fallbackExe
     } else {
@@ -129,7 +129,7 @@ function Invoke-CodeSign([string]$filePath) {
     }
     Write-Host "  Signing $(Split-Path -Leaf $filePath)..." -ForegroundColor Green
 
-    $baseArgs = @("sign", "/fd", "SHA256", "/d", "Core Optimizer")
+    $baseArgs = @("sign", "/fd", "SHA256", "/d", "Sysglade")
     if (-not [string]::IsNullOrWhiteSpace($SignThumbprint)) {
         $baseArgs += @("/sha1", $SignThumbprint)
     } else {
@@ -167,39 +167,39 @@ if (Test-Path -LiteralPath $outDir) {
 New-Item -ItemType Directory -Path $outDir -Force | Out-Null
 
 Write-Host "[2/4] Packaging portable EXE and ZIP..." -ForegroundColor Yellow
-$portableExe = Join-Path $outDir "CoreOptimizer-v$version-win64-portable.exe"
+$portableExe = Join-Path $outDir "Sysglade-v$version-win64-portable.exe"
 Copy-Item -LiteralPath $srcExe -Destination $portableExe -Force
 Invoke-CodeSign $portableExe
 
 if ($UpdateRootExe) {
-    $rootExe = Join-Path $repoRoot "CoreOptimizer.exe"
+    $rootExe = Join-Path $repoRoot "Sysglade.exe"
     try {
         Copy-Item -LiteralPath $portableExe -Destination $rootExe -Force -ErrorAction Stop
-        Write-Host "  Updated root CoreOptimizer.exe (signed=$($script:SignedAny))" -ForegroundColor Green
+        Write-Host "  Updated root Sysglade.exe (signed=$($script:SignedAny))" -ForegroundColor Green
     } catch {
-        Write-Warning "Could not update root CoreOptimizer.exe (may be running): $($_.Exception.Message)"
+        Write-Warning "Could not update root Sysglade.exe (may be running): $($_.Exception.Message)"
     }
 }
 
 $zipStage = Join-Path $outDir "_zip_stage"
 New-Item -ItemType Directory -Path $zipStage -Force | Out-Null
-Copy-Item -LiteralPath $portableExe -Destination (Join-Path $zipStage "CoreOptimizer.exe") -Force
+Copy-Item -LiteralPath $portableExe -Destination (Join-Path $zipStage "Sysglade.exe") -Force
 foreach ($docName in @("LICENSE", "PRIVACY.md", "SECURITY.md", "SECURITY_AND_TRUST.md")) {
     $docPath = Join-Path $repoRoot $docName
     if (Test-Path -LiteralPath $docPath) {
         Copy-Item -LiteralPath $docPath -Destination (Join-Path $zipStage $docName) -Force
     }
 }
-$portableZip = Join-Path $outDir "CoreOptimizer-v$version-win64-portable.zip"
+$portableZip = Join-Path $outDir "Sysglade-v$version-win64-portable.zip"
 Compress-Archive -Path (Join-Path $zipStage "*") -DestinationPath $portableZip -CompressionLevel Optimal -Force
 Remove-Item -LiteralPath $zipStage -Recurse -Force
 
 # Inno Setup 6 Installer (embeds the already-signed portable EXE so installed app is also signed!)
 $isccExe = Find-Iscc
-$setupExe = Join-Path $outDir "CoreOptimizer-v$version-win64-setup.exe"
+$setupExe = Join-Path $outDir "Sysglade-v$version-win64-setup.exe"
 if ($isccExe) {
     Write-Host "[3/4] Building Inno Setup 6 installer..." -ForegroundColor Yellow
-    $issPath = Join-Path $PSScriptRoot "CoreOptimizer.iss"
+    $issPath = Join-Path $PSScriptRoot "Sysglade.iss"
     & $isccExe "/DAppVersion=$version" "/DAppSourceExe=$portableExe" $issPath
     if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
     if (Test-Path -LiteralPath $setupExe) {
@@ -233,7 +233,7 @@ $sumsPath = Join-Path $outDir "SHA256SUMS.txt"
 
 $dateStr = Get-Date -Format "yyyy-MM-dd"
 $notes = @"
-# Core Optimizer v$version ($dateStr)
+# Sysglade v$version ($dateStr)
 
 Pure Rust standalone Windows Performance & Health Cockpit (zero ads, zero telemetry, 100% reversible).
 
@@ -244,8 +244,8 @@ $($tableRows -join "`n")
 
 ### Verify Locally (PowerShell)
 ``````powershell
-Get-FileHash .\CoreOptimizer-v$version-win64-setup.exe -Algorithm SHA256
-Get-AuthenticodeSignature .\CoreOptimizer-v$version-win64-setup.exe
+Get-FileHash .\Sysglade-v$version-win64-setup.exe -Algorithm SHA256
+Get-AuthenticodeSignature .\Sysglade-v$version-win64-setup.exe
 ``````
 
 ### Transparency

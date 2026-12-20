@@ -156,7 +156,8 @@ fn is_protected_entry(name: &str, command: &str, task_path: &str) -> bool {
         "amdrsserv",
         "synaptics",
         "etdctrl",
-        // Core Optimizer itself (managed cleanly from App Settings)
+        // Sysglade itself (managed cleanly from App Settings)
+        "sysglade",
         "coreoptimizer",
     ];
     protected_tokens.iter().any(|tok| hay.contains(tok))
@@ -1144,8 +1145,8 @@ mod tests {
             ""
         ));
         assert!(is_protected_entry(
-            "CoreOptimizer",
-            r"C:\Apps\CoreOptimizer.exe",
+            "Sysglade",
+            r"C:\Apps\Sysglade.exe",
             ""
         ));
         assert!(is_protected_entry(

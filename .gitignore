@@ -2,10 +2,12 @@ __pycache__/
 *.pyc
 rust/app/target/
 CoreOptimizer.exe
+Sysglade.exe
 dist/
 *.pfx
 *.p12
 *.key
 CoreOptimizer_Presentation_*.pdf
+Sysglade_Presentation_*.pdf
 .DS_Store
 Thumbs.db

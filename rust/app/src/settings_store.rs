@@ -18,32 +18,29 @@ pub fn get_app_data_dir() -> PathBuf {
         .filter(|v| !v.is_empty())
         .map(PathBuf::from)
         .unwrap_or_else(home_dir);
-    let folder = base.join("CoreOptimizer");
+    let folder = base.join("Sysglade");
     let _ = fs::create_dir_all(&folder);
+
+    // One-time non-destructive migration from previous CoreOptimizer AppData folder
+    for fname in ["settings.json", "backups.json"] {
+        let target = folder.join(fname);
+        if !target.exists() {
+            for old_dir in ["CoreOptimizer", "CoreCapsule", "LokalCleaner"] {
+                let legacy = base.join(old_dir).join(fname);
+                if legacy.exists()
+                    && let Ok(content) = fs::read_to_string(&legacy)
+                    && fs::write(&target, content).is_ok()
+                {
+                    break;
+                }
+            }
+        }
+    }
     folder
 }
 
 pub fn get_settings_path() -> PathBuf {
-    let base = std::env::var_os("APPDATA")
-        .filter(|v| !v.is_empty())
-        .map(PathBuf::from)
-        .unwrap_or_else(home_dir);
-    let folder = base.join("CoreOptimizer");
-    let _ = fs::create_dir_all(&folder);
-    let target = folder.join("settings.json");
-
-    if !target.exists() {
-        for old_dir in ["CoreCapsule", "LokalCleaner"] {
-            let legacy = base.join(old_dir).join("settings.json");
-            if legacy.exists()
-                && let Ok(content) = fs::read_to_string(&legacy)
-                && fs::write(&target, content).is_ok()
-            {
-                break;
-            }
-        }
-    }
-    target
+    get_app_data_dir().join("settings.json")
 }
 
 pub fn load_settings() -> Map<String, Value> {

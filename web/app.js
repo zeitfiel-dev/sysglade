@@ -1,5 +1,5 @@
 /**
- * Core Optimizer — Clean, Lightweight, Bilingual (EN / TR) Desktop Frontend
+ * Sysglade — Clean, Lightweight, Bilingual (EN / TR) Desktop Frontend
  * Zero canvas loops, zero AI branding, opt-in Power Plan consent, true Original Baseline restore.
  */
 (() => {
@@ -91,6 +91,8 @@
       scan_pill_running: 'Scanning {pct}%',
       scan_pill_fixes: '6 areas • {n} fixable',
       scan_pill_clean: '6 areas • All clean',
+      scan_pill_ready: 'Ready',
+      scan_idle_note: 'Startup auto-scan is off. Click Scan PC whenever you want a read-only system check.',
       scan_live_intro: 'Checking 6 system areas for cache clutter, startup lag, and health issues:',
       scan_step_metrics: 'CPU, RAM & Disk Health',
       scan_step_junk: 'Temp & Browser Caches',
@@ -304,6 +306,8 @@
       guard_off: 'Disabled',
       set_autostart_title: 'Start with Windows (Tray)',
       set_autostart_sub: 'Launch minimized in the system tray at login.',
+      set_autoscan_title: 'Auto-Scan on Startup',
+      set_autoscan_sub: 'Run a read-only metadata scan when opening the window (deferred while minimized in tray).',
       autostart_on: 'On',
       autostart_off: 'Off',
       ecoqos_title: 'EcoQoS Background Throttling',
@@ -313,7 +317,7 @@
       set_diag_title: 'Diagnostic Report',
       set_diag_sub: 'Export a privacy-redacted system summary.',
 
-      exit_title: 'Close Core Optimizer?',
+      exit_title: 'Close Sysglade?',
       exit_desc: 'Are you sure you want to exit the application?',
       exit_recycle_note: 'You moved {n} item(s) ({size}) to the Recycle Bin during this session. Review them if you want — to actually free disk space, you can empty the Recycle Bin before exiting.',
       exit_recycle_extra: 'Your Windows Recycle Bin currently holds {bn} item(s) ({bsize}) in total, including earlier files. Please check before emptying.',
@@ -578,6 +582,8 @@
       scan_pill_running: 'Taranıyor %{pct}',
       scan_pill_fixes: '6 alan tarandı • {n} düzeltilebilir',
       scan_pill_clean: '6 alan tarandı • Temiz ✓',
+      scan_pill_ready: 'Hazır',
+      scan_idle_note: 'Açılışta otomatik tarama kapalı. Salt-okunur sistem kontrolü için istediğin zaman Sistemi Tara’ya tıkla.',
       scan_live_intro: 'Sisteminiz 6 alanda taranıyor — temizlenebilir ve düzeltilebilir öğeler belirleniyor:',
       scan_step_metrics: 'CPU, RAM ve Disk Durumu',
       scan_step_junk: 'Geçici Dosya & Önbellekler',
@@ -791,6 +797,8 @@
       guard_off: 'Kapalı',
       set_autostart_title: 'Windows ile Başlat (Arka Planda)',
       set_autostart_sub: 'Oturum açıldığında bildirim alanında (gizli simgelerde) simge durumunda başlat.',
+      set_autoscan_title: 'Açılışta Otomatik Tara',
+      set_autoscan_sub: 'Pencere açıldığında salt-okunur metadata taraması çalıştırır (tepside gizliyken ertelenir).',
       autostart_on: 'Açık',
       autostart_off: 'Kapalı',
       ecoqos_title: 'EcoQoS Arka Plan Kısıtlama',
@@ -800,7 +808,7 @@
       set_diag_title: 'Tanılama Raporu',
       set_diag_sub: 'Gizliliği temizlenmiş sistem özeti dışa aktar.',
 
-      exit_title: 'Core Optimizer Kapatılsın mı?',
+      exit_title: 'Sysglade Kapatılsın mı?',
       exit_desc: 'Uygulamadan çıkmak istediğinize emin misiniz?',
       exit_recycle_note: 'Bu oturumda temizlediğiniz {n} öğe ({size}) güvenliğiniz için Geri Dönüşüm Kutusu’na taşındı. İsterseniz önce kontrol edin; diskte gerçek yer açılması için çıkmadan önce oradan da temizleyebilirim.',
       exit_recycle_extra: 'Geri Dönüşüm Kutusu’nda önceki dosyalarınızla birlikte toplam {bn} öğe ({bsize}) bulunuyor. Boşaltmadan önce kontrol etmenizi öneririz.',
@@ -1065,6 +1073,8 @@
       scan_pill_running: 'Analyse {pct}%',
       scan_pill_fixes: '6 zones • {n} corrigible(s)',
       scan_pill_clean: '6 zones • Tout est sain',
+      scan_pill_ready: 'Prêt',
+      scan_idle_note: 'L’analyse automatique au démarrage est désactivée. Cliquez sur Analyser le PC quand vous le souhaitez.',
       scan_live_intro: 'Vérification de 6 zones système (caches, démarrage et stabilité) :',
       scan_step_metrics: 'Santé CPU, RAM et disque',
       scan_step_junk: 'Caches temporaires et navigateurs',
@@ -1278,6 +1288,8 @@
       guard_off: 'Désactivé',
       set_autostart_title: 'Démarrer avec Windows (arrière-plan)',
       set_autostart_sub: 'Lancer réduit dans la zone de notification à l’ouverture de session.',
+      set_autoscan_title: 'Analyse auto au démarrage',
+      set_autoscan_sub: 'Lance une analyse de métadonnées en lecture seule à l’ouverture (différée en arrière-plan).',
       autostart_on: 'Activé',
       autostart_off: 'Désactivé',
       ecoqos_title: 'Limitation d’arrière-plan EcoQoS',
@@ -1287,7 +1299,7 @@
       set_diag_title: 'Rapport de diagnostic',
       set_diag_sub: 'Exporter un résumé système anonymisé.',
 
-      exit_title: 'Fermer Core Optimizer ?',
+      exit_title: 'Fermer Sysglade ?',
       exit_desc: 'Voulez-vous vraiment quitter l’application ?',
       exit_recycle_note: 'Vous avez déplacé {n} élément(s) ({size}) vers la Corbeille pendant cette session. Vérifiez-les si besoin — pour libérer réellement l’espace disque, vous pouvez vider la Corbeille avant de quitter.',
       exit_recycle_extra: 'La Corbeille Windows contient au total {bn} élément(s) ({bsize}), y compris des fichiers antérieurs. Vérifiez avant de vider.',
@@ -1551,6 +1563,8 @@
       scan_pill_running: 'Проверка {pct}%',
       scan_pill_fixes: '6 областей • {n} можно исправить',
       scan_pill_clean: '6 областей • Всё чисто',
+      scan_pill_ready: 'Готово',
+      scan_idle_note: 'Автосканирование при запуске отключено. Нажмите «Сканировать ПК», когда потребуется проверка.',
       scan_live_intro: 'Проверка 6 системных областей (кэш, автозагрузка и стабильность):',
       scan_step_metrics: 'Состояние ЦП, ОЗУ и диска',
       scan_step_junk: 'Временные файлы и кэш браузеров',
@@ -1764,6 +1778,8 @@
       guard_off: 'Выключено',
       set_autostart_title: 'Запуск с Windows (в трее)',
       set_autostart_sub: 'Запускать свёрнутым в области уведомлений при входе в систему.',
+      set_autoscan_title: 'Автосканирование при запуске',
+      set_autoscan_sub: 'Запускает проверку метаданных только для чтения при открытии окна (откладывается в трее).',
       autostart_on: 'Вкл.',
       autostart_off: 'Выкл.',
       ecoqos_title: 'Фоновое ограничение EcoQoS',
@@ -1773,7 +1789,7 @@
       set_diag_title: 'Диагностический отчёт',
       set_diag_sub: 'Экспорт обезличенной сводки системы.',
 
-      exit_title: 'Закрыть Core Optimizer?',
+      exit_title: 'Закрыть Sysglade?',
       exit_desc: 'Вы уверены, что хотите выйти из приложения?',
       exit_recycle_note: 'За этот сеанс в Корзину перемещено {n} объект(ов) ({size}). При желании проверьте их — чтобы реально освободить место на диске, можно очистить Корзину перед выходом.',
       exit_recycle_extra: 'Всего в Корзине Windows сейчас {bn} объект(ов) ({bsize}), включая более ранние файлы. Рекомендуем проверить перед очисткой.',
@@ -2037,6 +2053,8 @@
       scan_pill_running: '扫描中 {pct}%',
       scan_pill_fixes: '6 项区域 • {n} 项可修复',
       scan_pill_clean: '6 项区域 • 全部正常',
+      scan_pill_ready: '就绪',
+      scan_idle_note: '启动自动扫描已关闭。需要只读系统检查时，请点击“扫描电脑”。',
       scan_live_intro: '正在检测 6 项系统区域（缓存冗余、启动负载与稳定性）：',
       scan_step_metrics: 'CPU、内存与磁盘健康',
       scan_step_junk: '临时文件与浏览器缓存',
@@ -2250,6 +2268,8 @@
       guard_off: '已关闭',
       set_autostart_title: '随 Windows 启动（托盘）',
       set_autostart_sub: '登录时自动最小化至系统托盘（隐藏图标）运行。',
+      set_autoscan_title: '启动时自动扫描',
+      set_autoscan_sub: '打开窗口时执行只读元数据扫描（最小化在托盘时自动推迟）。',
       autostart_on: '开启',
       autostart_off: '关闭',
       ecoqos_title: 'EcoQoS 后台限流',
@@ -2259,7 +2279,7 @@
       set_diag_title: '诊断报告',
       set_diag_sub: '导出已隐藏隐私信息的系统摘要。',
 
-      exit_title: '关闭 Core Optimizer？',
+      exit_title: '关闭 Sysglade？',
       exit_desc: '确定要退出应用程序吗？',
       exit_recycle_note: '本次清理已将 {n} 个项目（{size}）移至回收站。您可以先检查确认；若要真正释放磁盘空间，可在退出前一键清空回收站。',
       exit_recycle_extra: 'Windows 回收站目前共有 {bn} 个项目（{bsize}），包含您此前删除的文件。建议清空前先查看。',
@@ -2478,6 +2498,7 @@
     guardEnabled: true,
     anomalies: [],
     ecoqos: null,
+    autoScanOnStartup: true,
     autoCapsule: null,
     customApps: [],
     stutterTab: 'active',
@@ -2540,7 +2561,7 @@
     const sep = path.includes('?') ? '&' : '?';
     const url = TOKEN ? `${path}${sep}token=${encodeURIComponent(TOKEN)}` : path;
     const headers = Object.assign({}, opts.headers || {});
-    if (TOKEN) headers['X-CoreOptimizer-Token'] = TOKEN;
+    if (TOKEN) headers['X-Sysglade-Token'] = TOKEN;
     let body = opts.body;
     if (body && typeof body === 'object' && !(body instanceof FormData)) {
       headers['Content-Type'] = 'application/json';
@@ -2842,7 +2863,7 @@
           hBar.style.width = `${state.isScanning ? Math.max(8, state.scanPct || 10) : 0}%`;
           hBar.className = 'kpi-meter-fill';
         }
-        hSub.textContent = state.isScanning ? t('status_scanning') : t('kpi_live');
+        hSub.textContent = state.isScanning ? t('status_scanning') : t('scan_pill_ready');
       }
     }
 
@@ -3032,8 +3053,31 @@
     const reviewBtn = $('openAiPlanBtn');
     if (!list) return;
 
-    // 1. Live Step-by-Step Transparency while scanning (answers: "What is it scanning right now?")
-    if (state.isScanning || !state.scan) {
+    // 1. Idle state when Auto-Scan on Startup is disabled and no scan has run yet
+    if (!state.isScanning && !state.scan) {
+      if (pill) {
+        pill.textContent = t('scan_pill_ready');
+        pill.className = 'badge-pill';
+      }
+      if (reviewBtn) reviewBtn.classList.add('hidden');
+      list.innerHTML = `
+        <div class="scan-live-box">
+          <div class="muted sm">${esc(t('scan_idle_note'))}</div>
+          <div style="margin-top:4px">
+            <button type="button" class="btn-tonal sm" id="idleStartScanBtn">${esc(t('btn_scan'))}</button>
+          </div>
+        </div>`;
+      const idleBtn = $('idleStartScanBtn');
+      if (idleBtn) {
+        idleBtn.addEventListener('click', () => {
+          if ($('quickScanBtn')) $('quickScanBtn').click();
+        });
+      }
+      return;
+    }
+
+    // 2. Live Step-by-Step Transparency while scanning (answers: "What is it scanning right now?")
+    if (state.isScanning) {
       const pct = Math.max(0, Math.min(100, Math.round(Number(state.scanPct) || 0)));
       if (pill) {
         pill.textContent = t('scan_pill_running', { pct });
@@ -6927,6 +6971,9 @@
     if ($('ecoQosEnabledChk') && state.ecoqos) {
       $('ecoQosEnabledChk').checked = Boolean(state.ecoqos.enabled);
     }
+    if ($('autoScanStartupChk')) {
+      $('autoScanStartupChk').checked = Boolean(state.autoScanOnStartup);
+    }
     showModalSafe(dlg);
 
     try {
@@ -7066,6 +7113,9 @@
       state.scanMsg = res.scan_msg || '';
       state.scanPath = res.scan_path || '';
       state.guardEnabled = Boolean(res.guard_enabled);
+      if (typeof res.auto_scan_on_startup === 'boolean') {
+        state.autoScanOnStartup = res.auto_scan_on_startup;
+      }
       const prevCapsuleId = state.activeCapsuleId;
       const prevAutoSnap = state.autoCapsule ? (state.autoCapsule.active_snapshot_id || '') : '';
       state.activeCapsuleId = res.active_capsule_id || '';
@@ -7552,6 +7602,17 @@
         } catch (_) { toast(t('err_request'), 'bad'); }
       });
     }
+    if ($('autoScanStartupChk')) {
+      $('autoScanStartupChk').addEventListener('change', async (e) => {
+        try {
+          const res = await api('/api/app/scan-pref', { method: 'POST', body: { auto_scan_on_startup: e.target.checked } });
+          state.autoScanOnStartup = Boolean(res.auto_scan_on_startup);
+        } catch (_) {
+          e.target.checked = Boolean(state.autoScanOnStartup);
+          toast(t('err_request'), 'bad');
+        }
+      });
+    }
     if ($('checkUpdateBtn')) {
       $('checkUpdateBtn').addEventListener('click', async () => {
         const repo = ($('updateRepoInput') && $('updateRepoInput').value || '').trim();
@@ -7603,6 +7664,7 @@
       syncDefaultCleanupSelection();
       if (boot.backups) state.backups = boot.backups;
       state.guardEnabled = Boolean(boot.guard_enabled);
+      state.autoScanOnStartup = boot.auto_scan_on_startup !== false;
       state.anomalies = boot.anomalies || [];
       state.ecoqos = boot.ecoqos || null;
       state.autoCapsule = boot.auto_capsule || null;

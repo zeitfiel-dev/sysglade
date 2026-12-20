@@ -145,9 +145,12 @@ fn run_desktop_mode() {
         return;
     }
 
+    let start_minimized = std::env::args().any(|a| a == "--minimized" || a == "--tray");
     let token = generate_session_token();
     let state = state::AppState::new(token.clone(), true);
-    state.start_scan();
+    if !start_minimized && state.should_auto_scan_on_startup() {
+        state.start_scan();
+    }
     state.start_background_monitors();
 
     let app = routes::build_router(state.clone());
@@ -174,14 +177,13 @@ fn run_desktop_mode() {
     let port = port_rx.recv().expect("server port");
     let url = format!("http://127.0.0.1:{port}/?token={token}");
 
-    let start_minimized = std::env::args().any(|a| a == "--minimized" || a == "--tray");
     #[cfg(windows)]
     desktop::win_desktop::run_desktop_app(state, url, start_minimized);
 
     #[cfg(not(windows))]
     {
         let _ = start_minimized;
-        println!("Core Optimizer running at {url}");
+        println!("Sysglade running at {url}");
         let _ = state;
     }
 }

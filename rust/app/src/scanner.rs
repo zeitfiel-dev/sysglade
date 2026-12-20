@@ -3045,7 +3045,7 @@ pub fn clean_temp_and_caches(categories: &[JunkCategory]) -> (u64, u64) {
 pub fn launch_elevated_sfc_verify() -> bool {
     shell_execute_elevated(
         "cmd.exe",
-        r#"/k "echo Core Optimizer - Windows System File Check (sfc /verifyonly) && sfc /verifyonly""#,
+        r#"/k "echo Sysglade - Windows System File Check (sfc /verifyonly) && sfc /verifyonly""#,
         1,
     )
 }

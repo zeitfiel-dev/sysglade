@@ -8,8 +8,9 @@ use crate::i18n::{tr_en, tr_en_string};
 use crate::settings_store::{load_settings, save_setting};
 
 pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
-pub const DEFAULT_UPDATE_REPO: &str = "zeitfiel-dev/core-optimizer";
-const RUN_VALUE_NAME: &str = "CoreOptimizer";
+pub const DEFAULT_UPDATE_REPO: &str = "zeitfiel-dev/sysglade";
+const RUN_VALUE_NAME: &str = "Sysglade";
+const LEGACY_RUN_VALUE_NAME: &str = "CoreOptimizer";
 const RUN_SUBKEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
 const APPROVED_SUBKEY: &str =
     r"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
@@ -183,11 +184,14 @@ pub fn set_autostart(enable: bool) -> (bool, String, AutostartStatus) {
             let cmd = format_autostart_command(&exe.to_string_lossy());
             let write_res = RegKey::predef(HKEY_CURRENT_USER)
                 .create_subkey(RUN_SUBKEY)
-                .and_then(|(k, _)| k.set_value(RUN_VALUE_NAME, &cmd));
+                .and_then(|(k, _)| {
+                    let _ = k.delete_value(LEGACY_RUN_VALUE_NAME);
+                    k.set_value(RUN_VALUE_NAME, &cmd)
+                });
             if let Err(e) = write_res {
                 return (false, e.to_string(), get_autostart_status());
             }
-            // Ensure Windows StartupApproved allows CoreOptimizer to start
+            // Ensure Windows StartupApproved allows Sysglade to start
             if let Ok((ak, _)) = RegKey::predef(HKEY_CURRENT_USER).create_subkey(APPROVED_SUBKEY) {
                 let rv = RegValue {
                     bytes: vec![0x02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -211,6 +215,7 @@ pub fn set_autostart(enable: bool) -> (bool, String, AutostartStatus) {
                 RegKey::predef(HKEY_CURRENT_USER).open_subkey_with_flags(RUN_SUBKEY, KEY_SET_VALUE)
             {
                 let _ = k.delete_value(RUN_VALUE_NAME);
+                let _ = k.delete_value(LEGACY_RUN_VALUE_NAME);
             }
             save_setting("start_with_windows", json!(false));
             let st = get_autostart_status();
@@ -278,8 +283,8 @@ pub fn check_for_updates(override_repo: Option<&str>) -> UpdateCheckResult {
                     release_notes: String::new(),
                     checked_at,
                     message: tr_en(
-                        "Geçersiz GitHub depo formatı — örn: kullanici/core-optimizer",
-                        "Invalid GitHub repository format — e.g. owner/core-optimizer",
+                        "Geçersiz GitHub depo formatı — örn: kullanici/sysglade",
+                        "Invalid GitHub repository format — e.g. owner/sysglade",
                     )
                     .into(),
                 };
@@ -307,7 +312,7 @@ pub fn check_for_updates(override_repo: Option<&str>) -> UpdateCheckResult {
     }
 
     let api_url = format!("https://api.github.com/repos/{repo_raw}/releases/latest");
-    let ua = format!("CoreOptimizer/{APP_VERSION}");
+    let ua = format!("Sysglade/{APP_VERSION}");
     let headers = [
         ("User-Agent", ua.as_str()),
         ("Accept", "application/vnd.github+json"),
@@ -439,8 +444,8 @@ pub fn check_for_updates(override_repo: Option<&str>) -> UpdateCheckResult {
             release_notes: notes_preview,
             checked_at,
             message: tr_en_string(
-                format!("Core Optimizer güncel (v{APP_VERSION})."),
-                format!("Core Optimizer is up to date (v{APP_VERSION})."),
+                format!("Sysglade güncel (v{APP_VERSION})."),
+                format!("Sysglade is up to date (v{APP_VERSION})."),
             ),
         }
     }
@@ -508,12 +513,12 @@ mod tests {
     #[test]
     fn validates_github_repo_slugs_safely() {
         assert_eq!(
-            validate_github_repo("myuser/core-optimizer"),
-            Some("myuser/core-optimizer".into())
+            validate_github_repo("myuser/sysglade"),
+            Some("myuser/sysglade".into())
         );
         assert_eq!(
-            validate_github_repo("https://github.com/myuser/core-optimizer.git"),
-            Some("myuser/core-optimizer".into())
+            validate_github_repo("https://github.com/myuser/sysglade.git"),
+            Some("myuser/sysglade".into())
         );
         assert_eq!(validate_github_repo("bad;rm -rf /"), None);
         assert_eq!(validate_github_repo("onlyonepart"), None);
@@ -531,8 +536,8 @@ mod tests {
     #[test]
     fn formats_autostart_command_with_minimized_flag() {
         assert_eq!(
-            format_autostart_command(r"C:\Apps\Core Optimizer\CoreOptimizer.exe"),
-            r#""C:\Apps\Core Optimizer\CoreOptimizer.exe" --minimized"#
+            format_autostart_command(r"C:\Apps\Sysglade\Sysglade.exe"),
+            r#""C:\Apps\Sysglade\Sysglade.exe" --minimized"#
         );
     }
 

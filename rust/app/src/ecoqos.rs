@@ -55,6 +55,7 @@ const HELPER_TARGETS: &[&str] = &[
 
 /// Hard-protected prefixes/names: games, anti-cheat, audio/voice, streaming, and core Windows.
 const PROTECTED_PREFIXES: &[&str] = &[
+    "sysglade",
     "coreoptimizer",
     "discord",
     "obs64",
@@ -633,7 +634,7 @@ mod tests {
         assert!(classify_ecoqos_candidate("vgc.exe", true, "").is_none());
         assert!(classify_ecoqos_candidate("Discord.exe", true, "").is_none());
         assert!(classify_ecoqos_candidate("obs64.exe", true, "").is_none());
-        assert!(classify_ecoqos_candidate("CoreOptimizer.exe", true, "").is_none());
+        assert!(classify_ecoqos_candidate("Sysglade.exe", true, "").is_none());
         assert!(classify_ecoqos_candidate("chrome.exe", true, "chrome.exe").is_none());
     }
 

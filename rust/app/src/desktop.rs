@@ -18,8 +18,8 @@ pub mod win_desktop {
     use crate::state::{AppState, WindowActionCallbacks};
     use crate::win_helpers::{write_hkcu_dword, write_hkcu_str};
 
-    const APP_TITLE: &str = "Core Optimizer";
-    const APP_ICON_BYTES: &[u8] = include_bytes!("../../../CoreOptimizer.ico");
+    const APP_TITLE: &str = "Sysglade";
+    const APP_ICON_BYTES: &[u8] = include_bytes!("../../../Sysglade.ico");
     const TRAY_MENU_HTML: &str = include_str!("../../../web/tray_menu.html");
     const ALERT_TOAST_HTML: &str = include_str!("../../../web/alert_toast.html");
 
@@ -83,7 +83,7 @@ pub mod win_desktop {
                 .chain(std::iter::once(0))
                 .collect()
         };
-        let mutex_name = to_wide("Global\\CoreOptimizer_NativeWebView_Mutex");
+        let mutex_name = to_wide("Global\\Sysglade_NativeWebView_Mutex");
         // SAFETY: Null-terminated UTF-16 string passed to CreateMutexW.
         let handle = unsafe { CreateMutexW(std::ptr::null(), 1, mutex_name.as_ptr()) };
         if handle.is_null() {
@@ -113,24 +113,24 @@ pub mod win_desktop {
         use std::os::windows::ffi::OsStrExt;
         use windows_sys::Win32::UI::Shell::SetCurrentProcessExplicitAppUserModelID;
 
-        let aumid = "CoreOptimizer.CosmicApp";
+        let aumid = "Sysglade.DesktopApp";
         let _ = write_hkcu_str(
-            r"Software\Classes\AppUserModelId\CoreOptimizer.CosmicApp",
+            r"Software\Classes\AppUserModelId\Sysglade.DesktopApp",
             "DisplayName",
             APP_TITLE,
         );
         let _ = write_hkcu_str(
-            r"Software\Classes\AppUserModelId\CoreOptimizer.CosmicApp",
+            r"Software\Classes\AppUserModelId\Sysglade.DesktopApp",
             "IconBackgroundColor",
             "FF030906",
         );
         let _ = write_hkcu_dword(
-            r"Software\Classes\AppUserModelId\CoreOptimizer.CosmicApp",
+            r"Software\Classes\AppUserModelId\Sysglade.DesktopApp",
             "ShowInSettings",
             1,
         );
         let _ = write_hkcu_dword(
-            r"Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\CoreOptimizer.CosmicApp",
+            r"Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Sysglade.DesktopApp",
             "Enabled",
             1,
         );
@@ -398,7 +398,7 @@ pub mod win_desktop {
         let storage_dir: PathBuf = std::env::var_os("LOCALAPPDATA")
             .map(PathBuf::from)
             .unwrap_or_else(home_dir)
-            .join("CoreOptimizer")
+            .join("Sysglade")
             .join("WebView2Data");
         let _ = std::fs::create_dir_all(&storage_dir);
 
@@ -412,7 +412,7 @@ pub mod win_desktop {
 
         // Custom Modern Frameless Tray Context Menu Window (reuses shared WebContext)
         let tray_win = WindowBuilder::new()
-            .with_title("Core Optimizer Menu")
+            .with_title("Sysglade Menu")
             .with_visible(false)
             .with_decorations(false)
             .with_resizable(false)
@@ -469,7 +469,7 @@ pub mod win_desktop {
 
         // Custom Non-Focus-Stealing Bottom-Right Alert Toast Window (reuses shared WebContext)
         let toast_win = WindowBuilder::new()
-            .with_title("Core Optimizer Alert")
+            .with_title("Sysglade Alert")
             .with_visible(false)
             .with_focused(false)
             .with_decorations(false)
@@ -666,6 +666,7 @@ pub mod win_desktop {
                 Event::UserEvent(ue) => match ue {
                     UserEvent::ShowWindow => {
                         main_hidden.store(false, Ordering::SeqCst);
+                        state_ev.trigger_deferred_startup_scan_if_needed();
                         restore_main_window(&window, &webview);
                         let _ = webview.evaluate_script("window.__syncFromTray && window.__syncFromTray();");
                     }

@@ -4,48 +4,48 @@
 <meta charset="UTF-8">
 <style>
   :root {
-    --bg: #0A1320;
-    --bg-grad: linear-gradient(155deg, #0E1B2B 0%, #09121E 60%, #0A181A 100%);
-    --surface: rgba(255, 255, 255, 0.045);
-    --hover: rgba(108, 196, 161, 0.11);
-    --hover-border: rgba(108, 196, 161, 0.26);
-    --primary-bg: rgba(108, 196, 161, 0.13);
-    --primary-border: rgba(108, 196, 161, 0.32);
-    --primary-hover: rgba(108, 196, 161, 0.21);
-    --danger-hover: rgba(242, 139, 139, 0.15);
-    --danger-text: #F28B8B;
-    --border: rgba(148, 163, 184, 0.16);
-    --text: #F1F5F9;
-    --muted: #94A3B8;
-    --accent: #6CC4A1;
-    --accent-glow: rgba(108, 196, 161, 0.24);
-    --switch-off: rgba(148, 163, 184, 0.26);
+    --bg: #050B08;
+    --bg-grad: linear-gradient(155deg, #091711 0%, #050C09 60%, #04150C 100%);
+    --surface: rgba(229, 225, 230, 0.045);
+    --hover: rgba(0, 122, 83, 0.20);
+    --hover-border: rgba(47, 179, 128, 0.42);
+    --primary-bg: rgba(0, 122, 83, 0.26);
+    --primary-border: rgba(47, 179, 128, 0.48);
+    --primary-hover: rgba(0, 122, 83, 0.36);
+    --danger-hover: rgba(220, 38, 38, 0.20);
+    --danger-text: #F25C5C;
+    --border: rgba(229, 225, 230, 0.14);
+    --text: #EAE7EB;
+    --muted: #9AA8A1;
+    --accent: #2FB380;
+    --accent-glow: rgba(0, 122, 83, 0.40);
+    --switch-off: rgba(229, 225, 230, 0.22);
     --knob: #FFFFFF;
-    --sheen: inset 0 1px 0 rgba(255, 255, 255, 0.09);
-    --pill-bg: rgba(108, 196, 161, 0.12);
-    --pill-border: rgba(108, 196, 161, 0.30);
+    --sheen: inset 0 1px 0 rgba(229, 225, 230, 0.10);
+    --pill-bg: rgba(0, 122, 83, 0.24);
+    --pill-border: rgba(47, 179, 128, 0.44);
   }
   [data-theme="light"] {
     --bg: #EFE9DC;
     --bg-grad: linear-gradient(155deg, #F7F3EA 0%, #EFE9DC 60%, #E7DFCE 100%);
     --surface: rgba(61, 53, 41, 0.045);
-    --hover: rgba(43, 117, 92, 0.09);
-    --hover-border: rgba(43, 117, 92, 0.26);
-    --primary-bg: rgba(43, 117, 92, 0.11);
-    --primary-border: rgba(43, 117, 92, 0.30);
-    --primary-hover: rgba(43, 117, 92, 0.18);
-    --danger-hover: rgba(180, 35, 35, 0.11);
-    --danger-text: #B42323;
-    --border: rgba(92, 80, 62, 0.16);
-    --text: #1F1B16;
-    --muted: #645949;
-    --accent: #2B755C;
-    --accent-glow: rgba(43, 117, 92, 0.18);
+    --hover: rgba(0, 122, 83, 0.10);
+    --hover-border: rgba(0, 122, 83, 0.34);
+    --primary-bg: rgba(0, 122, 83, 0.13);
+    --primary-border: rgba(0, 122, 83, 0.38);
+    --primary-hover: rgba(0, 122, 83, 0.20);
+    --danger-hover: rgba(185, 28, 28, 0.12);
+    --danger-text: #B91C1C;
+    --border: rgba(92, 80, 62, 0.18);
+    --text: #1A201C;
+    --muted: #5C645F;
+    --accent: #007A53;
+    --accent-glow: rgba(0, 77, 35, 0.24);
     --switch-off: rgba(92, 80, 62, 0.24);
     --knob: #FFFFFF;
     --sheen: inset 0 1px 0 rgba(255, 255, 255, 0.72);
-    --pill-bg: rgba(43, 117, 92, 0.10);
-    --pill-border: rgba(43, 117, 92, 0.28);
+    --pill-bg: rgba(0, 122, 83, 0.12);
+    --pill-border: rgba(0, 122, 83, 0.36);
   }
   * {
     box-sizing: border-box;
@@ -271,12 +271,9 @@
   <div class="menu" id="menu">
     <div class="header">
       <div class="brand">
-        <svg viewBox="0 0 100 56" fill="none" stroke="currentColor" stroke-width="9.6" stroke-linecap="butt" aria-hidden="true">
-          <path d="M43.82 12.87A19.2 19.2 0 1 0 45.58 41.58L57.6 29.56"/>
-          <path d="M56.18 43.13A19.2 19.2 0 1 0 54.42 14.42L42.4 26.44"/>
-        </svg>
+        <img class="brand-ico" src="data:image/png;base64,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" alt="Sysglade" width="24" height="24" style="border-radius:6px;flex-shrink:0;display:block;">
         <div class="brand-copy">
-          <div class="brand-title">Core Optimizer</div>
+          <div class="brand-title">Sysglade</div>
           <div class="brand-sub" id="liveSub">CPU 0% · RAM 0%</div>
         </div>
       </div>
@@ -287,7 +284,7 @@
       <button class="item primary" data-act="show">
         <span class="item-left">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/></svg>
-          <span id="lblShow">Core Optimizer'ı Göster</span>
+          <span id="lblShow">Sysglade'i Göster</span>
         </span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
       </button>
@@ -352,17 +349,17 @@
 <script>
 (() => {
   const TXT = {
-    tr: { show: "Core Optimizer'ı Göster", scan: 'Hızlı Bakım Tara', dns: 'Akıllı DNS ve Ağ', smart: 'Akıllı Optimizasyon', guard: 'Canlı Anomali Koruması', auto: 'Windows ile Başlat', test: 'Test Uyarısı Gönder', exit: 'Çıkış', active: 'Aktif', idle: 'Hazır', scanning: 'Taranıyor...', modes: { gaming: 'Oyun', balanced: 'Dengeli', editing: 'İş & Üretim', workstation: 'İş & Üretim' } },
-    en: { show: 'Show Core Optimizer', scan: 'Quick Health Scan', dns: 'Smart DNS & Network', smart: 'Smart Optimization', guard: 'Live Anomaly Guard', auto: 'Start with Windows', test: 'Send Test Alert', exit: 'Exit', active: 'Active', idle: 'Ready', scanning: 'Scanning...', modes: { gaming: 'Gaming', balanced: 'Balanced', editing: 'Work & Creator', workstation: 'Work & Creator' } },
-    fr: { show: 'Afficher Core Optimizer', scan: 'Analyse rapide', dns: 'DNS intelligent et réseau', smart: 'Optimisation intelligente', guard: 'Protection en direct', auto: 'Lancer avec Windows', test: 'Envoyer une alerte test', exit: 'Quitter', active: 'Actif', idle: 'Prêt', scanning: 'Analyse...', modes: { gaming: 'Jeu', balanced: 'Équilibré', editing: 'Création', workstation: 'Création' } },
-    ru: { show: 'Открыть Core Optimizer', scan: 'Быстрая проверка', dns: 'Умный DNS и сеть', smart: 'Умная оптимизация', guard: 'Защита от аномалий', auto: 'Запуск с Windows', test: 'Отправить тест-уведомление', exit: 'Выход', active: 'Активно', idle: 'Готово', scanning: 'Проверка...', modes: { gaming: 'Игры', balanced: 'Баланс', editing: 'Работа', workstation: 'Работа' } },
-    zh: { show: '显示 Core Optimizer', scan: '快速健康扫描', dns: '智能 DNS 与网络', smart: '智能优化', guard: '实时异常防护', auto: '随 Windows 启动', test: '发送测试提醒', exit: '退出', active: '已启用', idle: '就绪', scanning: '扫描中...', modes: { gaming: '游戏', balanced: '平衡', editing: '创作与办公', workstation: '创作与办公' } },
-    ja: { show: 'Core Optimizer を表示', scan: 'クイック健康スキャン', dns: 'スマート DNS とネットワーク', smart: 'スマート最適化', guard: 'ライブ異常ガード', auto: 'Windows と一緒に起動', test: 'テスト通知を送信', exit: '終了', active: '有効', idle: '待機中', scanning: 'スキャン中...', modes: { gaming: 'ゲーム', balanced: 'バランス', editing: '作業・制作', workstation: '作業・制作' } },
-    es: { show: 'Mostrar Core Optimizer', scan: 'Análisis rápido', dns: 'DNS inteligente y red', smart: 'Optimización inteligente', guard: 'Protección en vivo', auto: 'Iniciar con Windows', test: 'Enviar alerta de prueba', exit: 'Salir', active: 'Activo', idle: 'Listo', scanning: 'Analizando...', modes: { gaming: 'Juego', balanced: 'Equilibrado', editing: 'Trabajo', workstation: 'Trabajo' } },
-    de: { show: 'Core Optimizer öffnen', scan: 'Schnellscan starten', dns: 'Smart DNS & Netzwerk', smart: 'Smarte Optimierung', guard: 'Live-Anomalieschutz', auto: 'Mit Windows starten', test: 'Testmeldung senden', exit: 'Beenden', active: 'Aktiv', idle: 'Bereit', scanning: 'Scannt...', modes: { gaming: 'Gaming', balanced: 'Ausgewogen', editing: 'Arbeit', workstation: 'Arbeit' } },
-    pt: { show: 'Abrir Core Optimizer', scan: 'Verificação rápida', dns: 'DNS inteligente e rede', smart: 'Otimização inteligente', guard: 'Proteção ao vivo', auto: 'Iniciar com o Windows', test: 'Enviar alerta de teste', exit: 'Sair', active: 'Ativo', idle: 'Pronto', scanning: 'Verificando...', modes: { gaming: 'Jogos', balanced: 'Equilibrado', editing: 'Trabalho', workstation: 'Trabalho' } },
-    ko: { show: 'Core Optimizer 열기', scan: '빠른 상태 검사', dns: '스마트 DNS 및 네트워크', smart: '스마트 최적화', guard: '실시간 이상 보호', auto: 'Windows 시작 시 실행', test: '테스트 알림 보내기', exit: '종료', active: '활성', idle: '대기', scanning: '검사 중...', modes: { gaming: '게임', balanced: '균형', editing: '작업·제작', workstation: '작업·제작' } },
-    it: { show: 'Apri Core Optimizer', scan: 'Scansione rapida', dns: 'DNS smart e rete', smart: 'Ottimizzazione smart', guard: 'Protezione in tempo reale', auto: 'Avvia con Windows', test: 'Invia avviso di prova', exit: 'Esci', active: 'Attivo', idle: 'Pronto', scanning: 'Scansione...', modes: { gaming: 'Gioco', balanced: 'Bilanciato', editing: 'Lavoro', workstation: 'Lavoro' } },
+    tr: { show: "Sysglade'i Göster", scan: 'Hızlı Bakım Tara', dns: 'Akıllı DNS ve Ağ', smart: 'Akıllı Optimizasyon', guard: 'Canlı Anomali Koruması', auto: 'Windows ile Başlat', test: 'Test Uyarısı Gönder', exit: 'Çıkış', active: 'Aktif', idle: 'Hazır', scanning: 'Taranıyor...', modes: { gaming: 'Oyun', balanced: 'Dengeli', editing: 'İş & Üretim', workstation: 'İş & Üretim' } },
+    en: { show: 'Show Sysglade', scan: 'Quick Health Scan', dns: 'Smart DNS & Network', smart: 'Smart Optimization', guard: 'Live Anomaly Guard', auto: 'Start with Windows', test: 'Send Test Alert', exit: 'Exit', active: 'Active', idle: 'Ready', scanning: 'Scanning...', modes: { gaming: 'Gaming', balanced: 'Balanced', editing: 'Work & Creator', workstation: 'Work & Creator' } },
+    fr: { show: 'Afficher Sysglade', scan: 'Analyse rapide', dns: 'DNS intelligent et réseau', smart: 'Optimisation intelligente', guard: 'Protection en direct', auto: 'Lancer avec Windows', test: 'Envoyer une alerte test', exit: 'Quitter', active: 'Actif', idle: 'Prêt', scanning: 'Analyse...', modes: { gaming: 'Jeu', balanced: 'Équilibré', editing: 'Création', workstation: 'Création' } },
+    ru: { show: 'Открыть Sysglade', scan: 'Быстрая проверка', dns: 'Умный DNS и сеть', smart: 'Умная оптимизация', guard: 'Защита от аномалий', auto: 'Запуск с Windows', test: 'Отправить тест-уведомление', exit: 'Выход', active: 'Активно', idle: 'Готово', scanning: 'Проверка...', modes: { gaming: 'Игры', balanced: 'Баланс', editing: 'Работа', workstation: 'Работа' } },
+    zh: { show: '显示 Sysglade', scan: '快速健康扫描', dns: '智能 DNS 与网络', smart: '智能优化', guard: '实时异常防护', auto: '随 Windows 启动', test: '发送测试提醒', exit: '退出', active: '已启用', idle: '就绪', scanning: '扫描中...', modes: { gaming: '游戏', balanced: '平衡', editing: '创作与办公', workstation: '创作与办公' } },
+    ja: { show: 'Sysglade を表示', scan: 'クイック健康スキャン', dns: 'スマート DNS とネットワーク', smart: 'スマート最適化', guard: 'ライブ異常ガード', auto: 'Windows と一緒に起動', test: 'テスト通知を送信', exit: '終了', active: '有効', idle: '待機中', scanning: 'スキャン中...', modes: { gaming: 'ゲーム', balanced: 'バランス', editing: '作業・制作', workstation: '作業・制作' } },
+    es: { show: 'Mostrar Sysglade', scan: 'Análisis rápido', dns: 'DNS inteligente y red', smart: 'Optimización inteligente', guard: 'Protección en vivo', auto: 'Iniciar con Windows', test: 'Enviar alerta de prueba', exit: 'Salir', active: 'Activo', idle: 'Listo', scanning: 'Analizando...', modes: { gaming: 'Juego', balanced: 'Equilibrado', editing: 'Trabajo', workstation: 'Trabajo' } },
+    de: { show: 'Sysglade öffnen', scan: 'Schnellscan starten', dns: 'Smart DNS & Netzwerk', smart: 'Smarte Optimierung', guard: 'Live-Anomalieschutz', auto: 'Mit Windows starten', test: 'Testmeldung senden', exit: 'Beenden', active: 'Aktiv', idle: 'Bereit', scanning: 'Scannt...', modes: { gaming: 'Gaming', balanced: 'Ausgewogen', editing: 'Arbeit', workstation: 'Arbeit' } },
+    pt: { show: 'Abrir Sysglade', scan: 'Verificação rápida', dns: 'DNS inteligente e rede', smart: 'Otimização inteligente', guard: 'Proteção ao vivo', auto: 'Iniciar com o Windows', test: 'Enviar alerta de teste', exit: 'Sair', active: 'Ativo', idle: 'Pronto', scanning: 'Verificando...', modes: { gaming: 'Jogos', balanced: 'Equilibrado', editing: 'Trabalho', workstation: 'Trabalho' } },
+    ko: { show: 'Sysglade 열기', scan: '빠른 상태 검사', dns: '스마트 DNS 및 네트워크', smart: '스마트 최적화', guard: '실시간 이상 보호', auto: 'Windows 시작 시 실행', test: '테스트 알림 보내기', exit: '종료', active: '활성', idle: '대기', scanning: '검사 중...', modes: { gaming: '게임', balanced: '균형', editing: '작업·제작', workstation: '작업·제작' } },
+    it: { show: 'Apri Sysglade', scan: 'Scansione rapida', dns: 'DNS smart e rete', smart: 'Ottimizzazione smart', guard: 'Protezione in tempo reale', auto: 'Avvia con Windows', test: 'Invia avviso di prova', exit: 'Esci', active: 'Attivo', idle: 'Pronto', scanning: 'Scansione...', modes: { gaming: 'Gioco', balanced: 'Bilanciato', editing: 'Lavoro', workstation: 'Lavoro' } },
   };
 
   function post(msg) {

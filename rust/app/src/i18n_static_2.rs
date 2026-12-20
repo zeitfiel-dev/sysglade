@@ -836,10 +836,10 @@ pub fn lookup_part2(en: &str, lang: &str) -> Option<&'static str> {
             "将 Windows 休眠功能恢复至先前的开启状态 (powercfg /h on)。",
         ),
         "Reversible ✓" => ("Réversible ✓", "Обратимо ✓", "可恢复 ✓"),
-        "Disabled via Core Optimizer. You can restore it anytime in 1 click." => (
-            "Désactivé via Core Optimizer. Vous pouvez le rétablir à tout moment en 1 clic.",
-            "Отключено через Core Optimizer. Можно восстановить в любой момент в 1 клик.",
-            "已通过 Core Optimizer 关闭，可随时一键还原。",
+        "Disabled via Sysglade. You can restore it anytime in 1 click." => (
+            "Désactivé via Sysglade. Vous pouvez le rétablir à tout moment en 1 clic.",
+            "Отключено через Sysglade. Можно восстановить в любой момент в 1 клик.",
+            "已通过 Sysglade 关闭，可随时一键还原。",
         ),
         "Windows Update Download Cache" => (
             "Cache de téléchargement Windows Update",

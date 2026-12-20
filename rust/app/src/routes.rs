@@ -106,7 +106,8 @@ fn html_error_response(status: StatusCode, code: u16, msg: &str, explain: &str) 
 fn check_token(state: &AppState, headers: &HeaderMap, query: &HashMap<String, String>) -> bool {
     let expected = state.session_token.as_str();
     let hdr = headers
-        .get("X-CoreOptimizer-Token")
+        .get("X-Sysglade-Token")
+        .or_else(|| headers.get("X-CoreOptimizer-Token"))
         .and_then(|v| v.to_str().ok())
         .unwrap_or("");
     let q = query.get("token").map(String::as_str).unwrap_or("");
@@ -129,9 +130,9 @@ fn guess_content_type(rel: &str) -> &'static str {
     } else if rel.ends_with(".json") {
         "application/json; charset=utf-8"
     } else if rel.ends_with(".png") {
-        "image/png; charset=utf-8"
+        "image/png"
     } else if rel.ends_with(".ico") {
-        "image/x-icon; charset=utf-8"
+        "image/x-icon"
     } else {
         "application/octet-stream; charset=utf-8"
     }
@@ -188,6 +189,7 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/ai/explain", post(api_ai_explain))
         .route("/api/app/lifecycle", get(api_app_lifecycle))
         .route("/api/app/autostart", post(api_app_autostart))
+        .route("/api/app/scan-pref", post(api_app_scan_pref))
         .route("/api/app/update-check", post(api_app_update_check))
         .route("/api/app/open-release", post(api_app_open_release))
         .route("/api/ecoqos/status", get(api_ecoqos_status))
@@ -348,6 +350,7 @@ async fn api_bootstrap(
         scan_pct,
         scan_msg,
         guard_enabled,
+        auto_scan_on_startup,
         completed_goals,
         applied_finding_ids,
     ) = {
@@ -366,6 +369,7 @@ async fn api_bootstrap(
             g.scan_pct,
             g.scan_msg.clone(),
             g.guard_enabled,
+            g.auto_scan_on_startup,
             g.completed_goal_ids.iter().cloned().collect::<Vec<_>>(),
             g.applied_finding_ids.iter().cloned().collect::<Vec<_>>(),
         )
@@ -394,6 +398,7 @@ async fn api_bootstrap(
             "cleanup_items": state.serialize_cleanup_items(),
             "backups": state.serialize_backups(),
             "guard_enabled": guard_enabled,
+            "auto_scan_on_startup": auto_scan_on_startup,
             "anomalies": state.serialize_anomalies(),
             "completed_goals": completed_goals,
             "applied_finding_ids": applied_finding_ids,
@@ -429,6 +434,7 @@ async fn api_live(
         scan_status,
         has_scan,
         guard_enabled,
+        auto_scan_on_startup,
         active_capsule_id,
     ) = {
         let g = state.inner.lock().unwrap_or_else(|e| e.into_inner());
@@ -443,6 +449,7 @@ async fn api_live(
             g.scan_status.clone(),
             g.scan_result.is_some(),
             g.guard_enabled,
+            g.auto_scan_on_startup,
             g.active_capsule_id.clone(),
         )
     };
@@ -461,6 +468,7 @@ async fn api_live(
             "scan_status": scan_status,
             "has_scan": has_scan,
             "guard_enabled": guard_enabled,
+            "auto_scan_on_startup": auto_scan_on_startup,
             "anomalies": state.serialize_anomalies(),
             "active_capsule_id": active_capsule_id,
             "auto_capsule": state.serialize_auto_capsule(),
@@ -2885,6 +2893,37 @@ async fn api_anomalies_toggle(
     )
 }
 
+async fn api_app_scan_pref(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Query(qs): Query<HashMap<String, String>>,
+    body_bytes: axum::body::Bytes,
+) -> Response {
+    state.touch();
+    if !check_token(&state, &headers, &qs) {
+        return unauthorized();
+    }
+    let body = parse_body(&body_bytes);
+    let enabled = {
+        let mut g = state.inner.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(en) = body
+            .get("auto_scan_on_startup")
+            .or_else(|| body.get("enabled"))
+            .and_then(Value::as_bool)
+        {
+            g.auto_scan_on_startup = en;
+        } else {
+            g.auto_scan_on_startup = !g.auto_scan_on_startup;
+        }
+        g.auto_scan_on_startup
+    };
+    state.persist_fixes_state();
+    json_response(
+        StatusCode::OK,
+        json!({ "ok": true, "auto_scan_on_startup": enabled }),
+    )
+}
+
 async fn api_anomalies_test(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -3659,7 +3698,7 @@ mod tests {
             // 1. Embedded index.html & static assets
             let (st_idx, html) = raw_http(port, "GET", "/", None, None);
             assert_eq!(st_idx, 200);
-            assert!(html.contains("Core Optimizer"));
+            assert!(html.contains("Sysglade"));
             assert!(html.contains("cleanTabStorage"));
             assert!(html.contains("valueSummaryCard"));
             assert!(html.contains("diagReportModal"));

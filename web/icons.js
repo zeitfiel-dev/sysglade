@@ -1,5 +1,5 @@
 /**
- * Core Optimizer — Unified Theme-Reactive Duotone Line Icon Pack (100% Offline SVG)
+ * Sysglade — Unified Theme-Reactive Duotone Line Icon Pack (100% Offline SVG)
  * Every icon shares identical stroke weight (1.75), rounded geometry, and subtle duotone fill
  * using `currentColor`, so all icons adapt seamlessly to Good (Green) / Medium (Orange) / Bad (Red) themes.
  */
@@ -7,9 +7,9 @@
   'use strict';
 
   const PATHS = {
-    // Brand & Core Navigation
+    // Brand & Core Navigation (Sysglade geometric S mark)
     'co-logo':
-      '<path d="M10.64 8.67A4.22 4.22 0 1 0 11.03 14.99L13.67 12.34" stroke-width="2.15" stroke-linecap="butt" fill="none"/><path d="M13.36 15.33A4.22 4.22 0 1 0 12.97 9.01L10.33 11.66" stroke-width="2.15" stroke-linecap="butt" fill="none"/>',
+      '<path d="M6.8 3.2h10.4a1.6 1.6 0 0 1 1.6 1.6v1.6H6.8V4.8a1.6 1.6 0 0 1 1.6-1.6Z" fill="currentColor" stroke="none"/><rect x="17.2" y="6.4" width="3.6" height="3.2" fill="currentColor" stroke="none"/><path d="M3.2 6.4h3.6v.4c0 1.3.8 2.2 2.2 2.7l7.2 2.4c3 1 4.6 2.8 4.6 5.7H17.2v-.4c0-1.3-.8-2.2-2.2-2.7l-7.2-2.4c-3-1-4.6-2.8-4.6-5.7Z" fill="currentColor" stroke="none"/><rect x="3.2" y="14.4" width="3.6" height="3.2" fill="currentColor" stroke="none"/><path d="M6.8 17.6h10.4v1.6a1.6 1.6 0 0 1-1.6 1.6H8.4a1.6 1.6 0 0 1-1.6-1.6v-1.6Z" fill="currentColor" stroke="none"/>',
     sparkle:
       '<path d="M12 2.5L14.3 8.8L20.5 11.2L14.3 13.5L12 19.8L9.7 13.5L3.5 11.2L9.7 8.8Z" fill="currentColor" fill-opacity="0.16"/><path d="M19 4v3M17.5 5.5h3M5 17v2.5M3.8 18.25h2.4"/>',
     globe:
