@@ -572,6 +572,9 @@ pub fn trim_idle_background_ram(exclude_app: &str) -> (usize, f64) {
             continue;
         }
         if SAFE_BG_HELPERS.contains(&pname.as_str()) {
+            if crate::ecoqos::is_media_or_gpu_subprocess(proc_info.cmd()) {
+                continue;
+            }
             #[cfg(windows)]
             if empty_process_working_set(p) {
                 trimmed += 1;

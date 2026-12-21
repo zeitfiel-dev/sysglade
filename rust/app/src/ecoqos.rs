@@ -184,6 +184,16 @@ pub fn is_process_currently_throttled(proc_name: &str) -> bool {
         .unwrap_or(false)
 }
 
+pub fn is_media_or_gpu_subprocess(cmd: &[std::ffi::OsString]) -> bool {
+    cmd.iter().any(|arg| {
+        let s = arg.to_string_lossy().to_ascii_lowercase();
+        s.contains("--type=gpu-process")
+            || s.contains("--utility-sub-type=audio")
+            || s.contains("--utility-sub-type=video_capture")
+            || s.contains("--utility-sub-type=network")
+    })
+}
+
 pub fn is_protected_process(proc_name: &str, trigger_app: &str) -> bool {
     let low = proc_name.trim().to_ascii_lowercase();
     if low.is_empty() {
@@ -429,6 +439,9 @@ pub fn apply_ecoqos_for_capsule(
             continue;
         }
         let pname = proc_info.name().to_string_lossy().to_string();
+        if is_media_or_gpu_subprocess(proc_info.cmd()) {
+            continue;
+        }
         let Some(group) = classify_ecoqos_candidate(&pname, include_browsers, trigger_app) else {
             continue;
         };
